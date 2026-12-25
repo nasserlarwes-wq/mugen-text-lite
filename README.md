@@ -9,4 +9,4 @@ A lightweight, mobile-first text-based M.U.G.E.N fighting simulator with a moder
 - **Remote Sync (`roster.json` & `version.json`)** + optional **AI Judge Mode** via Gemini API or Cloudflare Worker (`worker.js`).
 
 ## Updating on GitHub Pages
-Upload `index.html`, `roster.json`, `version.json`, `sw.js`, `manifest.json`, `icon-192.png`, and `icon-512.png` to the root of your repository and commit. `sw.js` (`mugen-text-lite-v3`) will automatically refresh installed phones.
+Upload `index.html`, `roster.json`, `version.json`, `sw.js`, `manifest.json`, `icon-192.png`, and `icon-512.png` to the root of the repository and commit. `sw.js` (`mugen-text-lite-v3`) will automatically refresh installed phones.
