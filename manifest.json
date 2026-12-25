@@ -1,6 +1,6 @@
 {
   "name": "M.U.G.E.N Text Lite",
-  "short_name": "MUGEN Lite",
+  "short_name": "M.U.G.E.N Text",
   "description": "Lightweight hybrid text-based M.U.G.E.N fighting simulator with lore/ability analysis, file import, and AI Judge mode.",
   "lang": "en",
   "dir": "ltr",
