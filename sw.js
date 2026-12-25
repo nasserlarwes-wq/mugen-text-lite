@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mugen-text-lite-v2';
+const CACHE_NAME = 'mugen-text-lite-v3';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -8,24 +8,19 @@ const SHELL_ASSETS = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_ASSETS))
-  );
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_ASSETS)));
   self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
   );
   self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
   const url = event.request.url;
-  // Network-first for dynamic roster/version JSON so updates show up right away
   if (url.includes('roster.json') || url.includes('version.json')) {
     event.respondWith(
       fetch(event.request)
@@ -38,11 +33,7 @@ self.addEventListener('fetch', (event) => {
     );
     return;
   }
-
-  // Cache-first for app shell
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      return cached || fetch(event.request).catch(() => caches.match('./index.html'));
-    })
+    caches.match(event.request).then((cached) => cached || fetch(event.request).catch(() => caches.match('./index.html')))
   );
 });

@@ -1,24 +1,12 @@
-# ميوجين النصي — M.U.G.E.N Text Lite v2.0
+# M.U.G.E.N Text Lite v3.0
 
-محاكي قتال نصي هجين خفيف يعمل على الهاتف (أوفلاين + ذكاء اصطناعي + تحديث جماعي عبر GitHub).
+A lightweight, mobile-first text-based M.U.G.E.N fighting simulator with a modern dark UI, offline + AI Judge hybrid engine, featured challenges, and `.html` / `.txt` / `.def` / `.json` fighter file import.
 
-## محتويات المشروع
-- `index.html` — واجهة التطبيق ومحرك القتال المحلي + وضع الحَكَم الذكي (`AI Arbiter`).
-- `roster.json` — قاعدة بيانات المقاتلين وقدراتهم وقصصهم (أي شخص يمكنه تعديلها وإرسال Pull Request).
-- `version.json` — رقم الإصدار لفحص التحديثات التلقائي.
-- `sw.js` — Service Worker للعمل بدون إنترنت وتحديث الملفات تلقائياً.
-- `manifest.json` + `icon-192.png` + `icon-512.png` — ملفات تثبيت التطبيق (PWA).
-- `worker.js` — كود وسيط **Cloudflare Worker** آمن لإخفاء مفتاح Gemini API عند نشر التطبيق للعامة.
+## What's New in v3.0
+- Full English UI (`LTR`) with a sleek modern cyber-dark glass aesthetic.
+- **File Import**: Upload `.html`, `.htm`, `.txt`, `.md`, `.def`, `.cns`, or `.json` files straight from your phone. HTML markup is automatically stripped to clean lore & abilities text.
+- **6 Featured Challenges**: David vs. Goliath, Speed vs. Iron Wall, Flame vs. Time, Short Circuit, Blink & You Lose, and M.U.G.E.N Classic Finale.
+- **Remote Sync (`roster.json` & `version.json`)** + optional **AI Judge Mode** via Gemini API or Cloudflare Worker (`worker.js`).
 
-## طريقة الرفع على GitHub Pages (مجاني)
-1. أنشئ مستودعاً عاماً جديداً على GitHub باسم `mugen-text-lite`.
-2. ارفع جميع الملفات ما عدا `worker.js` إلى المجلد الرئيسي للمستودع.
-3. من **Settings ← Pages** اختر الفرع `main` والمجلد `/ (root)` ثم احفظ.
-4. افتح الرابط على هاتفك واضغط **إضافة إلى الشاشة الرئيسية** لتثبيته كتطبيق.
-
-## كيف يضيف أي شخص مقاتلاً جديداً؟
-يكفي تعديل ملف `roster.json` بإضافة كائن جديد للمقاتل (الاسم، الإحصائيات، القصة، القدرات، ونقاط الضعف). عند فتح التطبيق والضغط على **🌐 الإنترنت ← تحديث المقاتلين الآن** ستصل الشخصية للجميع دون المساس بالكود.
-
-## تفعيل وضع الحَكَم الذكي (قتال فائق الدقة)
-- **للاستخدام الشخصي:** افتح تبويب **🌐 الإنترنت** ← اختر **مباشر عبر مفتاح Gemini API** ← ضع مفتاحك (يُحفظ على هاتفك فقط).
-- **للمشاركة العامة مع أصدقائك (آمن):** أنشئ Worker مجاني في Cloudflare، الصق محتوى `worker.js`، أضف متغيراً سرياً باسم `GEMINI_API_KEY`، ثم ضع رابط الـ Worker في التطبيق.
+## Updating on GitHub Pages
+Upload `index.html`, `roster.json`, `version.json`, `sw.js`, `manifest.json`, `icon-192.png`, and `icon-512.png` to the root of your repository and commit. `sw.js` (`mugen-text-lite-v3`) will automatically refresh installed phones.

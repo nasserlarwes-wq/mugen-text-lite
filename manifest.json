@@ -1,15 +1,15 @@
 {
-  "name": "ميوجين النصي — M.U.G.E.N Text Lite",
-  "short_name": "ميوجين النصي",
-  "description": "محاكي قتال نصي هجين (أوفلاين + ذكاء اصطناعي + تحديث عبر GitHub).",
-  "lang": "ar",
-  "dir": "rtl",
+  "name": "M.U.G.E.N Text Lite",
+  "short_name": "MUGEN Lite",
+  "description": "Lightweight hybrid text-based M.U.G.E.N fighting simulator with lore/ability analysis, file import, and AI Judge mode.",
+  "lang": "en",
+  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b1120",
-  "theme_color": "#0b1120",
+  "background_color": "#060913",
+  "theme_color": "#060913",
   "icons": [
     {
       "src": "icon-192.png",

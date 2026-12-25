@@ -1,7 +1,7 @@
 [
   {
     "id": "kfm",
-    "name": "رجل الكونغ فو (KFM)",
+    "name": "Kung Fu Man (KFM)",
     "icon": "🥋",
     "universe": "M.U.G.E.N Classic",
     "tier": "B",
@@ -11,51 +11,51 @@
     "speed": 8,
     "ai": "balanced",
     "builtin": true,
-    "lore": "مقاتل كونغ فو كلاسيكي متوازن يعتمد على التركيز والانضباط والرد المتقن.",
-    "abilitiesText": "صد متقن، تركيز، ضربات متتالية سريعة، استعادة التوازن",
-    "weaknessesText": "لا يملك قدرات خارقة أو مقاومة ضد السحر والزمن",
+    "lore": "A classic balanced martial artist relying on discipline, timing, and crisp counter-strikes.",
+    "abilitiesText": "counter parry, focus, rapid combo strikes, recovery stance",
+    "weaknessesText": "no elemental power or resistance against magic and time",
     "moves": [
       {
-        "name": "لكمة الكونغ فو",
+        "name": "Kung Fu Palm",
         "dmg": 110,
         "acc": 92,
         "cost": 0,
         "gain": 260,
         "effect": "none",
-        "text": "يسدد لكمة مستقيمة كلاسيكية"
+        "text": "lands a sharp straight palm strike"
       },
       {
-        "name": "كف الكونغ فو المزدوج",
+        "name": "Twin Kung Fu Blow",
         "dmg": 165,
         "acc": 84,
         "cost": 0,
         "gain": 310,
         "effect": "crit",
-        "text": "يندفع بكفيه نحو صدر الخصم"
+        "text": "dashes forward with a double-palm burst"
       },
       {
-        "name": "ضربة الصد المتقن",
+        "name": "Iron Focus",
         "dmg": 85,
         "acc": 95,
         "cost": 0,
         "gain": 360,
         "effect": "heal",
-        "text": "يتراجع بتركيز، يستعيد توازنه ويرد بهجوم مضاد"
+        "text": "steadies his stance, recovering balance and countering"
       },
       {
-        "name": "ثلاثية الكونغ فو القصوى",
+        "name": "Triple Kung Fu Hyper",
         "dmg": 310,
         "acc": 90,
         "cost": 1000,
         "gain": 0,
         "effect": "super",
-        "text": "يطلق سلسلة ضربات كونغ فو خاطفة!"
+        "text": "unleashes a blistering triple-hit kung fu barrage!"
       }
     ]
   },
   {
     "id": "ryu_style",
-    "name": "كايدن (سيد الموجات)",
+    "name": "Kaiden (Wave Master)",
     "icon": "🔥",
     "universe": "Arcade Martial",
     "tier": "A",
@@ -65,51 +65,51 @@
     "speed": 9,
     "ai": "balanced",
     "builtin": true,
-    "lore": "سيد فنون قتالية جوال يجمع طاقة الروح في موجات نارية متقدة.",
-    "abilitiesText": "نار وحرق، موجات طاقة، ضربات حرجة صاعدة، إرادة قتالية",
-    "weaknessesText": "ضعيف ضد الجليد والتجميد والهجمات الخفية السريعة",
+    "lore": "A wandering fighter who channels spiritual energy into searing flame waves and rising punches.",
+    "abilitiesText": "fire, flame wave, burn, rising critical uppercut, fighting spirit",
+    "weaknessesText": "weak against ice, freeze, and stealth shadow strikes",
     "moves": [
       {
-        "name": "ركلة إعصارية",
+        "name": "Cyclone Kick",
         "dmg": 120,
         "acc": 90,
         "cost": 0,
         "gain": 250,
         "effect": "none",
-        "text": "يدور في الهواء مسدداً ركلة متتالية"
+        "text": "spins airborne with a rapid roundhouse kick"
       },
       {
-        "name": "كرة اللهب الروحية",
+        "name": "Spirit Fireball",
         "dmg": 175,
         "acc": 86,
         "cost": 0,
         "gain": 280,
         "effect": "burn",
-        "text": "يرسل موجة طاقة متوهجة تحرق الخصم"
+        "text": "hurls a blazing wave of energy that scorches the foe"
       },
       {
-        "name": "اللكمة الصاعدة",
+        "name": "Rising Dragon Fist",
         "dmg": 195,
         "acc": 80,
         "cost": 0,
         "gain": 320,
         "effect": "crit",
-        "text": "يقفز بلكمة عمودية قاصمة"
+        "text": "rockets upward with a shattering uppercut"
       },
       {
-        "name": "العاصفة القاضية",
+        "name": "Solar Tempest",
         "dmg": 340,
         "acc": 92,
         "cost": 1000,
         "gain": 0,
         "effect": "super",
-        "text": "يجمع طاقته في شعاع أزرق مدمّر!"
+        "text": "condenses his aura into a colossal super beam!"
       }
     ]
   },
   {
     "id": "shadow_ninja",
-    "name": "كورو (نينجا الظل)",
+    "name": "Kuro (Shadow Ninja)",
     "icon": "🥷",
     "universe": "Shadow Clan",
     "tier": "S",
@@ -119,51 +119,51 @@
     "speed": 14,
     "ai": "aggressive",
     "builtin": true,
-    "lore": "قاتل صامت من عشيرة الظل يتفوق في السرعة والتخفي واغتيال الأهداف.",
-    "abilitiesText": "ظل وتخفي، سم قاتل، اختراق الدروع، سرعة فائقة ومراوغة",
-    "weaknessesText": "بنية ضعيفة وحساسية ضد الضوء والنار والانفجارات الواسعة",
+    "lore": "A silent assassin from the Shadow Clan excelling in blinding speed, stealth, and precision kills.",
+    "abilitiesText": "shadow, stealth, poison blade, armor pierce, extreme speed, dodge",
+    "weaknessesText": "fragile body, weak against fire, light, and wide shockwaves",
     "moves": [
       {
-        "name": "رمية الشوريكين",
+        "name": "Shuriken Volley",
         "dmg": 105,
         "acc": 95,
         "cost": 0,
         "gain": 280,
         "effect": "none",
-        "text": "يطلق نصلين حادين بسرعة خاطفة"
+        "text": "flings twin razor stars in a blink"
       },
       {
-        "name": "قطع الظل الخفي",
+        "name": "Phantom Backslash",
         "dmg": 185,
         "acc": 86,
         "cost": 0,
         "gain": 300,
         "effect": "pierce",
-        "text": "يختفي في الدخان ويضرب من الخلف مخترقاً الدفاع"
+        "text": "vanishes into smoke and slices cleanly past guard"
       },
       {
-        "name": "سم الليل",
+        "name": "Night Venom",
         "dmg": 130,
         "acc": 88,
         "cost": 0,
         "gain": 320,
         "effect": "burn",
-        "text": "يخدش الخصم بنصل مسموم يواصل الضرر"
+        "text": "nicks the opponent with a poisoned kunai"
       },
       {
-        "name": "رقصة الألف نصل",
+        "name": "Thousand Blade Dance",
         "dmg": 360,
         "acc": 93,
         "cost": 1000,
         "gain": 0,
         "effect": "super",
-        "text": "يحاصر الخصم في دوامة من الظلال والشفرات!"
+        "text": "traps the target inside a storm of shadow blades!"
       }
     ]
   },
   {
     "id": "iron_titan",
-    "name": "غوليات الحديدي",
+    "name": "Goliath (Iron Titan)",
     "icon": "🛡️",
     "universe": "Heavy Mecha",
     "tier": "A",
@@ -173,51 +173,51 @@
     "speed": 5,
     "ai": "defensive",
     "builtin": true,
-    "lore": "عملاق فولاذي مدرع يصعب اختراق دفاعه ويعتمد على السحق الثقيل.",
-    "abilitiesText": "درع ثقيل، عكس جزء من الضرر، صدمة أرضية وشلل، إصلاح وتجدد ذاتي",
-    "weaknessesText": "بطيء جداً وضعيف ضد البرق واختراق الدروع",
+    "lore": "A towering armored juggernaut built to absorb punishment and retaliate with earth-splitting force.",
+    "abilitiesText": "heavy armor, steel shield, reflect damage, stun shockwave, repair regen",
+    "weaknessesText": "very slow, weak against lightning and armor pierce",
     "moves": [
       {
-        "name": "سحق القبضة",
+        "name": "Titan Crusher",
         "dmg": 145,
         "acc": 84,
         "cost": 0,
         "gain": 260,
         "effect": "none",
-        "text": "يهوي بقبضته الفولاذية الثقيلة"
+        "text": "drops a colossal steel fist onto the target"
       },
       {
-        "name": "زلزال الدرع",
+        "name": "Shield Quake",
         "dmg": 180,
         "acc": 78,
         "cost": 0,
         "gain": 290,
         "effect": "stun",
-        "text": "يصطدم بالأرض مولداً موجة تصدم الخصم"
+        "text": "slams the floor to trigger a stunning shockwave"
       },
       {
-        "name": "إعادة الشحن المدرّع",
+        "name": "Armor Recharge",
         "dmg": 70,
         "acc": 100,
         "cost": 0,
         "gain": 380,
         "effect": "heal",
-        "text": "يفعّل درعه الاحتياطي ويستعيد جزءاً من بنيته"
+        "text": "engages reserve plating and restores durability"
       },
       {
-        "name": "النيزك الفولاذي",
+        "name": "Steel Meteor",
         "dmg": 375,
         "acc": 86,
         "cost": 1000,
         "gain": 0,
         "effect": "super",
-        "text": "يشتعل بمحركاته ويسحق الساحة بأكملها!"
+        "text": "ignites thrusters and crashes down across the arena!"
       }
     ]
   },
   {
     "id": "chrono_mage",
-    "name": "سيلفيا (ساحرة الزمن)",
+    "name": "Sylvia (Chrono Mage)",
     "icon": "⏳",
     "universe": "Arcane Realm",
     "tier": "S",
@@ -227,51 +227,51 @@
     "speed": 11,
     "ai": "balanced",
     "builtin": true,
-    "lore": "ساحرة تتحكم في خيوط الزمن والطاقة الأثيرية لإرباك خصومها.",
-    "abilitiesText": "تلاعب بالزمن، تجميد وشلل، امتصاص الطاقة والحياة، سحر أثيري",
-    "weaknessesText": "دفاع جسدي منخفض وضعف ضد الهجمات الخاطفة والظل",
+    "lore": "A time-weaving sorceress who bends seconds, freezes momentum, and siphons life energy.",
+    "abilitiesText": "time manipulation, frost freeze, stun, life drain, arcane magic",
+    "weaknessesText": "low physical defence, weak against sudden stealth ambush",
     "moves": [
       {
-        "name": "سهم الأثير",
+        "name": "Ether Bolt",
         "dmg": 115,
         "acc": 94,
         "cost": 0,
         "gain": 280,
         "effect": "none",
-        "text": "تطلق شظية زمنية دقيقة"
+        "text": "fires a crisp shard of fractured time"
       },
       {
-        "name": "امتصاص العمر",
+        "name": "Age Siphon",
         "dmg": 140,
         "acc": 88,
         "cost": 0,
         "gain": 300,
         "effect": "drain",
-        "text": "تسحب الطاقة الحيوية من خصمها لتداوي جراحها"
+        "text": "drains vital energy to mend her wounds"
       },
       {
-        "name": "تجميد اللحظة",
+        "name": "Stasis Field",
         "dmg": 135,
         "acc": 82,
         "cost": 0,
         "gain": 310,
         "effect": "stun",
-        "text": "تبطئ الزمن حول الخصم فتربكه تماماً"
+        "text": "slows time around the foe, leaving them dazed"
       },
       {
-        "name": "انهيار الساعة الكونية",
+        "name": "Cosmic Clock Collapse",
         "dmg": 355,
         "acc": 95,
         "cost": 1000,
         "gain": 0,
         "effect": "super",
-        "text": "تمزق نسيج الزمن بوابل من الصدمات السحرية!"
+        "text": "shatters the timeline with a barrage of arcane blasts!"
       }
     ]
   },
   {
     "id": "blaze_dragon",
-    "name": "إغنيس (التنين القرمزي)",
+    "name": "Ignis (Crimson Dragon)",
     "icon": "🐉",
     "universe": "Boss Arena",
     "tier": "Boss",
@@ -281,51 +281,51 @@
     "speed": 10,
     "ai": "boss",
     "builtin": true,
-    "lore": "تنين قرمزي أسطوري يحكم ساحة الزعماء بقوته الجهنمية وجناحيه.",
-    "abilitiesText": "نار وحرق شديد، طيران ومراوغة، غضب التنين عند انخفاض الطاقة، اختراق الدروع",
-    "weaknessesText": "ضعيف ضد الجليد والماء وطاقته تعتمد على الهجوم المستمر",
+    "lore": "A legendary crimson dragon reigning over the boss arena with blazing fury and massive wings.",
+    "abilitiesText": "extreme fire, burn, flight, dodge, dragon rage berserk, armor pierce",
+    "weaknessesText": "weak against ice and frost",
     "moves": [
       {
-        "name": "مخلب اللهب",
+        "name": "Inferno Claw",
         "dmg": 140,
         "acc": 90,
         "cost": 0,
         "gain": 290,
         "effect": "burn",
-        "text": "يمزق الهواء بمخلب مشتعل"
+        "text": "rips through the air with a flaming talon"
       },
       {
-        "name": "زئير الجحيم",
+        "name": "Hellfire Roar",
         "dmg": 195,
         "acc": 84,
         "cost": 0,
         "gain": 320,
         "effect": "pierce",
-        "text": "ينفث لهباً يخترق أي دفاع"
+        "text": "exhales searing flame that melts right past guard"
       },
       {
-        "name": "جناح العاصفة",
+        "name": "Gale Wing",
         "dmg": 160,
         "acc": 86,
         "cost": 0,
         "gain": 340,
         "effect": "stun",
-        "text": "يضرب بجناحه بقوة تدفع الخصم للوراء"
+        "text": "sweeps its colossal wing to stagger the rival"
       },
       {
-        "name": "سوبرنوفا التنين",
+        "name": "Dragon Supernova",
         "dmg": 430,
         "acc": 92,
         "cost": 1000,
         "gain": 0,
         "effect": "super",
-        "text": "يحول الساحة إلى جحيم قرمزي مدمّر!"
+        "text": "engulfs the entire stage in crimson annihilation!"
       }
     ]
   },
   {
     "id": "volt_dash",
-    "name": "زاك (البرق الحي)",
+    "name": "Zack (Live Volt)",
     "icon": "⚡",
     "universe": "Cyber City",
     "tier": "A",
@@ -335,51 +335,51 @@
     "speed": 13,
     "ai": "aggressive",
     "builtin": true,
-    "lore": "مقاتل سيبراني يتحرك بسرعة البرق ويولد تيارات كهربائية عالية.",
-    "abilitiesText": "برق وكهرباء، شلل وصدمة، سرعة ومراوغة فائقة، ضربات حرجة",
-    "weaknessesText": "ضعيف ضد الهجمات الثقيلة والأرضية ولا يصمد في الدفاع الطويل",
+    "lore": "A cybernetic street runner moving at lightning speed and weaponizing high-voltage arcs.",
+    "abilitiesText": "lightning, thunder, electric shock, stun, speed, critical strikes",
+    "weaknessesText": "weak against heavy armored hits and prolonged attrition",
     "moves": [
       {
-        "name": "صعقة خاطفة",
+        "name": "Snap Spark",
         "dmg": 110,
         "acc": 94,
         "cost": 0,
         "gain": 290,
         "effect": "none",
-        "text": "يمرر تياراً سريعاً نحو الخصم"
+        "text": "zaps the rival with a sudden arc"
       },
       {
-        "name": "اندفاع الرعد",
+        "name": "Thunder Rush",
         "dmg": 160,
         "acc": 88,
         "cost": 0,
         "gain": 300,
         "effect": "crit",
-        "text": "يتحول إلى شرارة ويضرب بسرعة الصوت"
+        "text": "blinks into a bolt and strikes at sonic speed"
       },
       {
-        "name": "حقل التداخل",
+        "name": "Static Pulse",
         "dmg": 120,
         "acc": 85,
         "cost": 0,
         "gain": 340,
         "effect": "stun",
-        "text": "يشوّش حواس الخصم بصدمة كهربائية"
+        "text": "scrambles the opponent with an EMP shock"
       },
       {
-        "name": "المليون فولت",
+        "name": "Million Volt Drop",
         "dmg": 345,
         "acc": 90,
         "cost": 1000,
         "gain": 0,
         "effect": "super",
-        "text": "يستدعي صاعقة عملاقة من السماء!"
+        "text": "calls down a sky-splitting lightning pillar!"
       }
     ]
   },
   {
     "id": "rookie_bot",
-    "name": "آلي التدريب (Bot-01)",
+    "name": "Training Bot-01",
     "icon": "🤖",
     "universe": "Training Stage",
     "tier": "C",
@@ -389,45 +389,45 @@
     "speed": 6,
     "ai": "defensive",
     "builtin": true,
-    "lore": "وحدة تدريب آلية مبرمجة لاختبار المقاتلين الجدد. هيكل معدني بسيط ونظام إصلاح ذاتي.",
-    "abilitiesText": "درع معدني، فحص وتجدد ذاتي بطيء، ضربة هيدروليكية",
-    "weaknessesText": "ضعيف ضد البرق والكهرباء وبطيء الاستجابة",
+    "lore": "A humble sparring automaton designed to test newcomers with simple armor and slow repairs.",
+    "abilitiesText": "steel shell, slow repair regen, hydraulic shove",
+    "weaknessesText": "weak against lightning, electric shock, and slow response",
     "moves": [
       {
-        "name": "ضربة معدنية",
+        "name": "Metal Jab",
         "dmg": 90,
         "acc": 88,
         "cost": 0,
         "gain": 220,
         "effect": "none",
-        "text": "ينفذ حركة تدريب روتينية"
+        "text": "throws a textbook sparring jab"
       },
       {
-        "name": "دفع ميكانيكي",
+        "name": "Hydraulic Push",
         "dmg": 125,
         "acc": 82,
         "cost": 0,
         "gain": 260,
         "effect": "none",
-        "text": "يدفع الخصم بذراعه الهيدروليكية"
+        "text": "shoves forward with heavy pistons"
       },
       {
-        "name": "فحص ذاتي",
+        "name": "Self-Check",
         "dmg": 40,
         "acc": 100,
         "cost": 0,
         "gain": 300,
         "effect": "heal",
-        "text": "يصلح بعض الأضرار السطحية"
+        "text": "patches minor surface dents"
       },
       {
-        "name": "التصريف الكامل",
+        "name": "Battery Purge",
         "dmg": 240,
         "acc": 85,
         "cost": 1000,
         "gain": 0,
         "effect": "super",
-        "text": "يفرغ بطاريته في دفعة طاقة أخيرة!"
+        "text": "dumps its entire battery in a final surge!"
       }
     ]
   }
