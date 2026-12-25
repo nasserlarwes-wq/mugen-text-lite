@@ -1,0 +1,6 @@
+{
+  "version": "2.0.0",
+  "updated": "2026-12-25",
+  "rosterUrl": "./roster.json",
+  "notes": "إصدار هجين v2.0: فصل roster.json، تحديث تلقائي عبر GitHub، ووضع الحَكَم الذكي عبر Gemini API / Cloudflare Worker."
+}

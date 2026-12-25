@@ -1,0 +1,2653 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ميوجين النصي" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>ميوجين النصي — M.U.G.E.N Text Lite</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1c2842;
+      --border: #2a3a5e;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --gold: #facc15;
+      --gold-dim: #ca8a04;
+      --cyan: #22d3ee;
+      --red: #f43f5e;
+      --green: #22c55e;
+      --orange: #fb923c;
+      --purple: #a855f7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, "Arabic UI Text", sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .app {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 12px 12px 84px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: rgba(19, 28, 49, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 12px;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--orange));
+      color: #0b1120;
+      font-weight: 900;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 14px rgba(250, 204, 21, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      line-height: 1.2;
+    }
+
+    .brand span {
+      font-size: 11px;
+      color: var(--muted);
+      display: block;
+    }
+
+    .icon-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:hover { border-color: var(--gold); }
+    .icon-btn:active { transform: scale(0.96); }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.18), rgba(251, 146, 60, 0.14));
+      border-color: var(--gold);
+      color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.2);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Fighter Selection */
+    .select-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .vs-pill {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--red), var(--orange));
+      color: #fff;
+      font-weight: 900;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 16px rgba(244, 63, 94, 0.35);
+      flex-shrink: 0;
+    }
+
+    .slot-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      min-width: 0;
+    }
+
+    .slot-label {
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .slot-label.p1 { color: var(--cyan); }
+    .slot-label.p2 { color: var(--red); }
+
+    select, input[type="text"], input[type="number"], textarea {
+      width: 100%;
+      background: #0d1527;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .mini-stats {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .badge {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .badge.tier-Sp { background: rgba(168, 85, 247, 0.2); border-color: var(--purple); color: #e9d5ff; }
+    .badge.tier-S { background: rgba(250, 204, 21, 0.2); border-color: var(--gold); color: var(--gold); }
+    .badge.tier-A { background: rgba(34, 211, 238, 0.16); border-color: var(--cyan); color: #a5f3fc; }
+    .badge.tier-B { background: rgba(34, 197, 94, 0.16); border-color: var(--green); color: #bbf7d0; }
+    .badge.tier-C { background: rgba(148, 163, 184, 0.16); border-color: var(--muted); color: #cbd5e1; }
+    .badge.tier-Boss { background: rgba(244, 63, 94, 0.22); border-color: var(--red); color: #fecdd3; }
+
+    /* Controls Bar */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--orange));
+      color: #0b1120;
+      flex: 1;
+      min-width: 140px;
+      box-shadow: 0 4px 14px rgba(250, 204, 21, 0.22);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.16);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      color: #fda4af;
+    }
+
+    .mode-pills {
+      display: inline-flex;
+      background: #0d1527;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .mode-pill {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .mode-pill.active {
+      background: var(--surface-2);
+      color: var(--gold);
+    }
+
+    /* Arcade Battle HUD */
+    .hud {
+      background: linear-gradient(180deg, #16223d 0%, #0e172a 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .hud-top {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .fighter-hud {
+      min-width: 0;
+    }
+
+    .hud-name-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      gap: 4px;
+    }
+
+    .hud-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .hp-track {
+      width: 100%;
+      height: 14px;
+      background: #070b14;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hp-fill {
+      height: 100%;
+      width: 100%;
+      transition: width 0.25s ease, background 0.25s ease;
+      background: linear-gradient(90deg, #16a34a, #4ade80);
+    }
+
+    .hp-fill.warn { background: linear-gradient(90deg, #ca8a04, #facc15); }
+    .hp-fill.low { background: linear-gradient(90deg, #be123c, #fb7185); }
+
+    .power-track {
+      width: 100%;
+      height: 6px;
+      background: #070b14;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .power-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7, #22d3ee);
+      transition: width 0.25s ease;
+    }
+
+    .rounds-dots {
+      display: flex;
+      gap: 4px;
+      margin-top: 5px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid #475569;
+      background: #0b1120;
+    }
+
+    .dot.win { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 6px var(--gold); }
+
+    .round-center {
+      text-align: center;
+      min-width: 58px;
+    }
+
+    .round-badge {
+      background: #0b1120;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      border-radius: 9px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 900;
+      display: inline-block;
+    }
+
+    .turn-num {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .status-strip {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+      min-height: 16px;
+    }
+
+    /* Manual Move Buttons */
+    .move-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .move-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: right;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .move-btn:hover:not(:disabled) { border-color: var(--cyan); }
+    .move-btn:active:not(:disabled) { transform: scale(0.98); }
+    .move-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .move-btn.super { border-color: rgba(250, 204, 21, 0.55); background: rgba(250, 204, 21, 0.08); }
+
+    .move-name { font-size: 13px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+    .move-meta { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+    /* Text Battle Log */
+    .log-box {
+      background: #070c17;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      height: 310px;
+      overflow-y: auto;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      scroll-behavior: smooth;
+    }
+
+    .log-entry {
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: rgba(19, 28, 49, 0.65);
+      border-right: 3px solid var(--border);
+      animation: fadeIn 0.18s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .log-entry.system { border-right-color: var(--gold); background: rgba(250, 204, 21, 0.09); color: #fef08a; font-weight: 800; text-align: center; }
+    .log-entry.p1 { border-right-color: var(--cyan); }
+    .log-entry.p2 { border-right-color: var(--red); }
+    .log-entry.super { border-right-color: var(--gold); background: rgba(250, 204, 21, 0.12); color: #fef9c3; font-weight: 700; }
+    .log-entry.crit { border-right-color: var(--orange); background: rgba(251, 146, 60, 0.12); }
+    .log-entry.ko { border-right-color: var(--red); background: rgba(244, 63, 94, 0.18); color: #fecdd3; font-weight: 900; text-align: center; font-size: 14px; }
+    .log-entry.miss { color: var(--muted); font-style: italic; }
+
+    /* Winner Banner */
+    .result-card {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.15), rgba(34, 211, 238, 0.1));
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .result-title { font-size: 18px; font-weight: 900; color: var(--gold); margin-bottom: 6px; }
+    .result-stats { font-size: 12px; color: var(--text); display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 10px; }
+
+    /* Roster List */
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .char-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .char-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .char-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #0d1527;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .char-name { font-size: 14px; font-weight: 800; line-height: 1.2; }
+    .char-sub { font-size: 11px; color: var(--muted); }
+
+    .stat-bars {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .stat-bars strong { color: var(--text); }
+
+    .char-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    .char-actions button { flex: 1; padding: 6px 8px; font-size: 11px; }
+
+    /* Form Grid */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .form-full { grid-column: 1 / -1; }
+
+    /* Tournament Bracket */
+    .ladder-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ladder-stage {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ladder-stage.current { border-color: var(--gold); background: rgba(250, 204, 21, 0.08); }
+    .ladder-stage.cleared { border-color: var(--green); opacity: 0.85; }
+    .ladder-stage.failed { border-color: var(--red); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1e293b;
+      border: 1px solid var(--gold);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 1000;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      white-space: nowrap;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 900;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-head h2 { font-size: 15px; color: var(--gold); }
+
+    /* Tactical Matchup & Lore Analysis */
+    .tactical-card {
+      background: linear-gradient(135deg, rgba(19, 28, 49, 0.95), rgba(30, 41, 59, 0.85));
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+    .tactical-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--cyan);
+      margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .prob-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--red);
+      overflow: hidden;
+      display: flex;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .prob-p1 {
+      height: 100%;
+      background: linear-gradient(90deg, #0284c7, var(--cyan));
+      transition: width 0.3s ease;
+    }
+
+    .tactical-notes {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .tactical-note {
+      background: rgba(11, 17, 32, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 9px;
+      line-height: 1.45;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    .tag-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      color: #a5f3fc;
+      white-space: nowrap;
+    }
+
+    .tag-pill.weak {
+      background: rgba(244, 63, 94, 0.14);
+      border-color: rgba(244, 63, 94, 0.4);
+      color: #fecdd3;
+    }
+
+    .tag-pill.passive {
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(34, 197, 94, 0.4);
+      color: #bbf7d0;
+    }
+
+    .analyzer-preview {
+      background: #0d1527;
+      border: 1px dashed rgba(250, 204, 21, 0.5);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12px;
+      color: var(--text);
+      margin-top: 6px;
+    }
+
+    .log-entry.synergy {
+      border-right-color: var(--purple);
+      background: rgba(168, 85, 247, 0.13);
+      color: #e9d5ff;
+      font-weight: 700;
+    }
+
+    .log-entry.passive {
+      border-right-color: var(--green);
+      background: rgba(34, 197, 94, 0.11);
+      color: #bbf7d0;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 560px) {
+      .select-grid { grid-template-columns: 1fr; }
+      .vs-pill { margin: 0 auto; width: 34px; height: 34px; font-size: 11px; }
+      .hud-top { grid-template-columns: 1fr; gap: 8px; }
+      .round-center { order: -1; }
+      .move-bar { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">MG</div>
+        <div>
+          <h1>ميوجين النصي</h1>
+          <span>v2.0 هجين — أوفلاين + ذكاء اصطناعي + تحديث عبر GitHub</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="icon-btn" id="soundToggle" type="button" title="الصوت">🔊 الصوت</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="arena" type="button">⚔️ الساحة</button>
+      <button class="tab-btn" data-tab="roster" type="button">🧬 المقاتلون</button>
+      <button class="tab-btn" data-tab="ladder" type="button">🏆 الآركيد</button>
+      <button class="tab-btn" data-tab="online" type="button">🌐 الإنترنت</button>
+    </nav>
+
+    <!-- ARENA TAB -->
+    <section id="tab-arena" class="panel active">
+      <div class="card">
+        <div class="card-title">
+          <span>اختيار المقاتلين</span>
+          <button class="icon-btn" id="randomMatchBtn" type="button">🎲 عشوائي</button>
+        </div>
+
+        <div class="select-grid">
+          <div class="slot-box">
+            <div class="slot-label p1"><span>اللاعب 1 (P1)</span><span id="p1TierBadge"></span></div>
+            <select id="p1Select"></select>
+            <div class="mini-stats" id="p1Preview"></div>
+          </div>
+
+          <div class="vs-pill">VS</div>
+
+          <div class="slot-box">
+            <div class="slot-label p2"><span>الخصم (P2)</span><span id="p2TierBadge"></span></div>
+            <select id="p2Select"></select>
+            <div class="mini-stats" id="p2Preview"></div>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <div class="mode-pills" role="group" aria-label="وضع القتال">
+            <button class="mode-pill active" data-mode="auto" type="button">تلقائي (AI vs AI)</button>
+            <button class="mode-pill" data-mode="manual" type="button">يدوي (P1 ضد AI)</button>
+            <button class="mode-pill" data-mode="ai" type="button">🤖 حَكَم AI</button>
+          </div>
+
+          <select id="speedSelect" style="width:auto; min-width:110px;">
+            <option value="850">سرعة: بطيئة</option>
+            <option value="420" selected>سرعة: عادية</option>
+            <option value="120">سرعة: فائقة</option>
+          </select>
+
+          <button class="btn btn-primary" id="startBtn" type="button">▶ ابدأ القتال</button>
+          <button class="btn btn-secondary hidden" id="stopBtn" type="button">⏸ إيقاف</button>
+        </div>
+
+        <div id="tacticalCard" class="tactical-card">
+          <div class="tactical-head">
+            <span>🧠 التحليل التكتيكي للمعلومات والقدرات</span>
+            <span id="probLabel"></span>
+          </div>
+          <div class="prob-bar"><div class="prob-p1" id="probP1Bar" style="width:50%;"></div></div>
+          <div class="tactical-notes" id="tacticalNotes"></div>
+        </div>
+      </div>
+
+      <!-- Result Banner -->
+      <div id="resultCard" class="result-card hidden">
+        <div class="result-title" id="resultTitle"></div>
+        <div class="result-stats" id="resultStats"></div>
+        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="rematchBtn" type="button" style="flex:0 1 auto;">🔁 إعادة القتال</button>
+          <button class="btn btn-secondary" id="copyLogBtn" type="button">📋 نسخ السجل</button>
+        </div>
+      </div>
+
+      <!-- Battle HUD -->
+      <div class="hud" id="battleHud">
+        <div class="hud-top">
+          <div class="fighter-hud">
+            <div class="hud-name-row">
+              <span class="hud-name" id="hudP1Name">—</span>
+              <span id="hudP1HpText" style="color:var(--cyan);">0 / 0</span>
+            </div>
+            <div class="hp-track"><div class="hp-fill" id="hudP1HpBar"></div></div>
+            <div class="power-track"><div class="power-fill" id="hudP1PowBar"></div></div>
+            <div class="rounds-dots" id="hudP1Dots"></div>
+          </div>
+
+          <div class="round-center">
+            <div class="round-badge" id="hudRound">R1</div>
+            <div class="turn-num" id="hudTurn">جولة جاهزة</div>
+          </div>
+
+          <div class="fighter-hud">
+            <div class="hud-name-row">
+              <span class="hud-name" id="hudP2Name">—</span>
+              <span id="hudP2HpText" style="color:var(--red);">0 / 0</span>
+            </div>
+            <div class="hp-track"><div class="hp-fill" id="hudP2HpBar"></div></div>
+            <div class="power-track"><div class="power-fill" id="hudP2PowBar"></div></div>
+            <div class="rounds-dots" id="hudP2Dots" style="justify-content:flex-end;"></div>
+          </div>
+        </div>
+        <div class="status-strip">
+          <span id="hudP1Status"></span>
+          <span id="hudP2Status"></span>
+        </div>
+      </div>
+
+      <!-- Manual Move Controls -->
+      <div id="manualControls" class="move-bar hidden"></div>
+
+      <!-- Text Battle Log -->
+      <div class="card" style="padding:10px;">
+        <div class="card-title" style="margin-bottom:8px;">
+          <span>📜 سجل القتال النصي</span>
+          <button class="icon-btn" id="clearLogBtn" type="button">مسح</button>
+        </div>
+        <div class="log-box" id="battleLog">
+          <div class="log-entry system">اختر مقاتلين واضغط "ابدأ القتال" لمحاكاة المواجهة نصياً بأسلوب M.U.G.E.N!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROSTER TAB -->
+    <section id="tab-roster" class="panel">
+      <div class="card">
+        <div class="card-title">
+          <span>قاعدة بيانات المقاتلين (<span id="rosterCount">0</span>)</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="openCreateModalBtn" type="button" style="padding:7px 11px; font-size:12px;">+ مقاتل جديد</button>
+            <button class="btn btn-secondary" id="openImportModalBtn" type="button" style="padding:7px 11px; font-size:12px;">📥 استيراد (.def / JSON)</button>
+            <button class="btn btn-secondary" id="exportRosterBtn" type="button" style="padding:7px 11px; font-size:12px;">📤 تصدير</button>
+          </div>
+        </div>
+        <div class="roster-grid" id="rosterGrid"></div>
+      </div>
+    </section>
+
+    <!-- ARCADE LADDER TAB -->
+    <section id="tab-ladder" class="panel">
+      <div class="card">
+        <div class="card-title">
+          <span>طور الآركيد (Arcade Ladder)</span>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+          اختر مقاتلك وتحدَّ سلسلة من 4 خصوم تصاعدياً حتى تصل إلى الزعيم الأخير.
+        </p>
+        <div class="controls-row" style="margin-top:0; margin-bottom:12px;">
+          <select id="ladderFighterSelect" style="flex:1; min-width:160px;"></select>
+          <button class="btn btn-primary" id="startLadderBtn" type="button">🏁 ابدأ السلسلة</button>
+        </div>
+        <div class="ladder-list" id="ladderList"></div>
+      </div>
+    </section>
+
+    <!-- ONLINE / SYNC / AI SETTINGS TAB -->
+    <section id="tab-online" class="panel">
+      <div class="card">
+        <div class="card-title">
+          <span>🔄 التحديث التلقائي وقاعدة البيانات الخارجية (GitHub)</span>
+          <span class="badge tier-A" id="localVersionBadge">v2.0.0</span>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+          يمكن لأي شخص تعديل ملف <code>roster.json</code> على GitHub أو رفع رابطه هنا، وسيسحب التطبيق أحدث المقاتلين ويحفظهم للعمل أوفلاين.
+        </p>
+        <div class="form-group" style="margin-bottom:8px;">
+          <label>رابط ملف roster.json</label>
+          <input type="text" id="remoteRosterUrl" placeholder="./roster.json أو رابط raw GitHub" value="./roster.json" />
+        </div>
+        <div class="form-group" style="margin-bottom:10px;">
+          <label>رابط ملف version.json</label>
+          <input type="text" id="remoteVersionUrl" placeholder="./version.json" value="./version.json" />
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="syncRosterBtn" type="button">🔄 تحديث المقاتلين الآن</button>
+          <button class="btn btn-secondary" id="checkVersionBtn" type="button">🔍 فحص التحديثات</button>
+          <button class="btn btn-secondary" id="saveOnlineUrlsBtn" type="button">💾 حفظ الروابط</button>
+        </div>
+        <div id="syncStatusBox" class="analyzer-preview" style="margin-top:10px; color:var(--muted);">
+          الحالة: جاهز للمزامنة (البيانات الحالية محفوظة محلياً).
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>🤖 إعدادات الحَكَم الذكي (Gemini AI Arbiter)</span>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+          عند تفعيل وضع <strong>🤖 حَكَم AI</strong> في الساحة، تُرسل القصة والقدرات ونقاط الضعف الكاملة لنموذج ذكاء اصطناعي ليُخرج قتالاً نصياً دقيقاً ومنطقياً جولةً بجولة.
+        </p>
+        <div class="form-grid">
+          <div class="form-group form-full">
+            <label>طريقة الاتصال</label>
+            <select id="aiProviderMode">
+              <option value="none">معطّل (استخدام المحرك المحلي أوفلاين فقط)</option>
+              <option value="direct">مباشر عبر مفتاح Gemini API (للاستخدام الشخصي)</option>
+              <option value="worker">عبر وسيط Cloudflare Worker (الأفضل للمشاركة العامة)</option>
+            </select>
+          </div>
+          <div class="form-group form-full" id="aiKeyGroup">
+            <label>مفتاح Gemini API (يُحفظ على هاتفك فقط)</label>
+            <input type="text" id="aiApiKey" placeholder="AIza..." />
+          </div>
+          <div class="form-group form-full hidden" id="aiWorkerGroup">
+            <label>رابط Cloudflare Worker</label>
+            <input type="text" id="aiWorkerUrl" placeholder="https://mugen-proxy.yourname.workers.dev" />
+          </div>
+          <div class="form-group form-full">
+            <label>النموذج (Model)</label>
+            <input type="text" id="aiModelName" value="gemini-2.5-flash" />
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+          <button class="btn btn-primary" id="saveAiConfigBtn" type="button">💾 حفظ إعدادات AI</button>
+          <button class="btn btn-secondary" id="testAiBtn" type="button">⚡ اختبار الاتصال</button>
+        </div>
+        <div id="aiStatusBox" class="analyzer-preview" style="margin-top:10px; color:var(--muted);">
+          الوضع الحالي: محلي أوفلاين. أضف مفتاح Gemini أو رابط Worker لتفعيل القتال فائق الدقة.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Create / Edit Fighter Modal -->
+  <div class="modal-backdrop" id="fighterModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="fighterModalTitle">إضافة مقاتل جديد</h2>
+        <button class="icon-btn" id="closeFighterModal" type="button">✕</button>
+      </div>
+      <form id="fighterForm" class="form-grid">
+        <input type="hidden" id="editFighterId" />
+        <div class="form-group">
+          <label>اسم المقاتل</label>
+          <input type="text" id="fName" required placeholder="مثال: ريو الظلام" />
+        </div>
+        <div class="form-group">
+          <label>الرمز (إيموجي)</label>
+          <input type="text" id="fIcon" maxlength="3" value="🔥" />
+        </div>
+        <div class="form-group">
+          <label>العالم / المصدر</label>
+          <input type="text" id="fUniverse" placeholder="مثال: Street Fighter / Original" value="Custom" />
+        </div>
+        <div class="form-group">
+          <label>التصنيف (Tier)</label>
+          <select id="fTier">
+            <option value="Boss">Boss (زعيم)</option>
+            <option value="S+">S+</option>
+            <option value="S">S</option>
+            <option value="A" selected>A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>نقاط الحياة (life: 400-2500)</label>
+          <input type="number" id="fLife" min="400" max="2500" value="1000" required />
+        </div>
+        <div class="form-group">
+          <label>قوة الهجوم (attack %: 50-220)</label>
+          <input type="number" id="fAttack" min="50" max="220" value="100" required />
+        </div>
+        <div class="form-group">
+          <label>قوة الدفاع (defence %: 50-220)</label>
+          <input type="number" id="fDefence" min="50" max="220" value="100" required />
+        </div>
+        <div class="form-group">
+          <label>السرعة (speed: 3-15)</label>
+          <input type="number" id="fSpeed" min="3" max="15" value="8" required />
+        </div>
+        <div class="form-group form-full">
+          <label>أسلوب الذكاء الاصطناعي (AI)</label>
+          <select id="fAi">
+            <option value="balanced">متوازن (Balanced)</option>
+            <option value="aggressive">هجومي (Aggressive)</option>
+            <option value="defensive">دفاعي (Defensive)</option>
+            <option value="boss">زعيم (Boss)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>اسم الحركة العادية</label>
+          <input type="text" id="fMove1" value="ضربة سريعة" required />
+        </div>
+        <div class="form-group">
+          <label>اسم الحركة الخاصة (Special)</label>
+          <input type="text" id="fMove2" value="موجة الطاقة" required />
+        </div>
+        <div class="form-group form-full">
+          <label>اسم الضربة القاضية (Super - تكلفة 1000 طاقة)</label>
+          <input type="text" id="fMove3" value="الانفجار الأقصى" required />
+        </div>
+        <div class="form-group form-full">
+          <label>معلومات عامة وقصة المقاتل (Lore)</label>
+          <textarea id="fLore" rows="2" placeholder="مثال: محارب قديم يقاتل بهدوء، يمتلك جسداً مدرعاً، عاش في جبال الجليد..."></textarea>
+        </div>
+        <div class="form-group form-full">
+          <label>القدرات والمهارات الخاصة (اكتبها بحرية بالعربية أو الإنجليزية)</label>
+          <textarea id="fAbilities" rows="2" placeholder="مثال: يتحكم في النار والحرق، يطير لتفادي الهجمات، يتجدد تلقائياً، يخترق الدروع..."></textarea>
+        </div>
+        <div class="form-group form-full">
+          <label>نقاط الضعف / القيود</label>
+          <textarea id="fWeaknesses" rows="2" placeholder="مثال: ضعيف ضد الجليد أو البرق، بطيء الحركة، يتعب بسرعة..."></textarea>
+        </div>
+        <div class="form-full">
+          <button class="btn btn-secondary" type="button" id="analyzeBtn" style="width:100%; border-color:var(--gold); color:var(--gold);">
+            🔍 حلّل النص وتعرّف على القدرات تلقائياً
+          </button>
+          <div id="analyzerPreview" class="analyzer-preview hidden"></div>
+        </div>
+        <div class="form-full" style="display:flex; gap:8px; margin-top:6px;">
+          <button class="btn btn-primary" type="submit">💾 حفظ المقاتل</button>
+          <button class="btn btn-secondary" type="button" id="cancelFighterModal">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Import Modal -->
+  <div class="modal-backdrop" id="importModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>استيراد مقاتل (`.def`/`.cns` نصي أو JSON)</h2>
+        <button class="icon-btn" id="closeImportModal" type="button">✕</button>
+      </div>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:8px;">
+        الصق JSON أو أسطر <code>.def/.cns</code> أو حتى <strong>وصفاً حراً للمقاتل وقدراته</strong> وسيقوم المحلل باستخراج الإحصائيات والقدرات ونقاط الضعف تلقائياً!
+      </p>
+      <textarea id="importText" rows="8" placeholder="name = Cyber Ryu&#10;life = 1100&#10;attack = 115&#10;defence = 95&#10;velocity = 10"></textarea>
+      <div style="display:flex; gap:8px; margin-top:10px;">
+        <button class="btn btn-primary" id="doImportBtn" type="button">استيراد الآن</button>
+        <button class="btn btn-secondary" id="closeImportBtn2" type="button">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const APP_VERSION = '2.0.0';
+    const STORAGE_KEY = 'mugen_text_lite_roster_v1';
+    const CONFIG_KEY = 'mugen_text_lite_config_v2';
+
+    const DEFAULT_ROSTER = [
+      {
+        id: 'kfm',
+        name: 'رجل الكونغ فو (KFM)',
+        icon: '🥋',
+        universe: 'M.U.G.E.N Classic',
+        tier: 'B',
+        life: 1000,
+        attack: 100,
+        defence: 100,
+        speed: 8,
+        ai: 'balanced',
+        builtin: true,
+        lore: 'مقاتل كونغ فو كلاسيكي متوازن يعتمد على التركيز والانضباط والرد المتقن.',
+        abilitiesText: 'صد متقن، تركيز، ضربات متتالية سريعة، استعادة التوازن',
+        weaknessesText: 'لا يملك قدرات خارقة أو مقاومة ضد السحر والزمن',
+        moves: [
+          { name: 'لكمة الكونغ فو', dmg: 110, acc: 92, cost: 0, gain: 260, effect: 'none', text: 'يسدد لكمة مستقيمة كلاسيكية' },
+          { name: 'كف الكونغ فو المزدوج', dmg: 165, acc: 84, cost: 0, gain: 310, effect: 'crit', text: 'يندفع بكفيه نحو صدر الخصم' },
+          { name: 'ضربة الصد المتقن', dmg: 85, acc: 95, cost: 0, gain: 360, effect: 'heal', text: 'يتراجع بتركيز، يستعيد توازنه ويرد بهجوم مضاد' },
+          { name: 'ثلاثية الكونغ فو القصوى', dmg: 310, acc: 90, cost: 1000, gain: 0, effect: 'super', text: 'يطلق سلسلة ضربات كونغ فو خاطفة!' }
+        ]
+      },
+      {
+        id: 'ryu_style',
+        name: 'كايدن (سيد الموجات)',
+        icon: '🔥',
+        universe: 'Arcade Martial',
+        tier: 'A',
+        life: 1050,
+        attack: 108,
+        defence: 100,
+        speed: 9,
+        ai: 'balanced',
+        builtin: true,
+        lore: 'سيد فنون قتالية جوال يجمع طاقة الروح في موجات نارية متقدة.',
+        abilitiesText: 'نار وحرق، موجات طاقة، ضربات حرجة صاعدة، إرادة قتالية',
+        weaknessesText: 'ضعيف ضد الجليد والتجميد والهجمات الخفية السريعة',
+        moves: [
+          { name: 'ركلة إعصارية', dmg: 120, acc: 90, cost: 0, gain: 250, effect: 'none', text: 'يدور في الهواء مسدداً ركلة متتالية' },
+          { name: 'كرة اللهب الروحية', dmg: 175, acc: 86, cost: 0, gain: 280, effect: 'burn', text: 'يرسل موجة طاقة متوهجة تحرق الخصم' },
+          { name: 'اللكمة الصاعدة', dmg: 195, acc: 80, cost: 0, gain: 320, effect: 'crit', text: 'يقفز بلكمة عمودية قاصمة' },
+          { name: 'العاصفة القاضية', dmg: 340, acc: 92, cost: 1000, gain: 0, effect: 'super', text: 'يجمع طاقته في شعاع أزرق مدمّر!' }
+        ]
+      },
+      {
+        id: 'shadow_ninja',
+        name: 'كورو (نينجا الظل)',
+        icon: '🥷',
+        universe: 'Shadow Clan',
+        tier: 'S',
+        life: 880,
+        attack: 118,
+        defence: 85,
+        speed: 14,
+        ai: 'aggressive',
+        builtin: true,
+        lore: 'قاتل صامت من عشيرة الظل يتفوق في السرعة والتخفي واغتيال الأهداف.',
+        abilitiesText: 'ظل وتخفي، سم قاتل، اختراق الدروع، سرعة فائقة ومراوغة',
+        weaknessesText: 'بنية ضعيفة وحساسية ضد الضوء والنار والانفجارات الواسعة',
+        moves: [
+          { name: 'رمية الشوريكين', dmg: 105, acc: 95, cost: 0, gain: 280, effect: 'none', text: 'يطلق نصلين حادين بسرعة خاطفة' },
+          { name: 'قطع الظل الخفي', dmg: 185, acc: 86, cost: 0, gain: 300, effect: 'pierce', text: 'يختفي في الدخان ويضرب من الخلف مخترقاً الدفاع' },
+          { name: 'سم الليل', dmg: 130, acc: 88, cost: 0, gain: 320, effect: 'burn', text: 'يخدش الخصم بنصل مسموم يواصل الضرر' },
+          { name: 'رقصة الألف نصل', dmg: 360, acc: 93, cost: 1000, gain: 0, effect: 'super', text: 'يحاصر الخصم في دوامة من الظلال والشفرات!' }
+        ]
+      },
+      {
+        id: 'iron_titan',
+        name: 'غوليات الحديدي',
+        icon: '🛡️',
+        universe: 'Heavy Mecha',
+        tier: 'A',
+        life: 1350,
+        attack: 112,
+        defence: 128,
+        speed: 5,
+        ai: 'defensive',
+        builtin: true,
+        lore: 'عملاق فولاذي مدرع يصعب اختراق دفاعه ويعتمد على السحق الثقيل.',
+        abilitiesText: 'درع ثقيل، عكس جزء من الضرر، صدمة أرضية وشلل، إصلاح وتجدد ذاتي',
+        weaknessesText: 'بطيء جداً وضعيف ضد البرق واختراق الدروع',
+        moves: [
+          { name: 'سحق القبضة', dmg: 145, acc: 84, cost: 0, gain: 260, effect: 'none', text: 'يهوي بقبضته الفولاذية الثقيلة' },
+          { name: 'زلزال الدرع', dmg: 180, acc: 78, cost: 0, gain: 290, effect: 'stun', text: 'يصطدم بالأرض مولداً موجة تصدم الخصم' },
+          { name: 'إعادة الشحن المدرّع', dmg: 70, acc: 100, cost: 0, gain: 380, effect: 'heal', text: 'يفعّل درعه الاحتياطي ويستعيد جزءاً من بنيته' },
+          { name: 'النيزك الفولاذي', dmg: 375, acc: 86, cost: 1000, gain: 0, effect: 'super', text: 'يشتعل بمحركاته ويسحق الساحة بأكملها!' }
+        ]
+      },
+      {
+        id: 'chrono_mage',
+        name: 'سيلفيا (ساحرة الزمن)',
+        icon: '⏳',
+        universe: 'Arcane Realm',
+        tier: 'S',
+        life: 920,
+        attack: 110,
+        defence: 92,
+        speed: 11,
+        ai: 'balanced',
+        builtin: true,
+        lore: 'ساحرة تتحكم في خيوط الزمن والطاقة الأثيرية لإرباك خصومها.',
+        abilitiesText: 'تلاعب بالزمن، تجميد وشلل، امتصاص الطاقة والحياة، سحر أثيري',
+        weaknessesText: 'دفاع جسدي منخفض وضعف ضد الهجمات الخاطفة والظل',
+        moves: [
+          { name: 'سهم الأثير', dmg: 115, acc: 94, cost: 0, gain: 280, effect: 'none', text: 'تطلق شظية زمنية دقيقة' },
+          { name: 'امتصاص العمر', dmg: 140, acc: 88, cost: 0, gain: 300, effect: 'drain', text: 'تسحب الطاقة الحيوية من خصمها لتداوي جراحها' },
+          { name: 'تجميد اللحظة', dmg: 135, acc: 82, cost: 0, gain: 310, effect: 'stun', text: 'تبطئ الزمن حول الخصم فتربكه تماماً' },
+          { name: 'انهيار الساعة الكونية', dmg: 355, acc: 95, cost: 1000, gain: 0, effect: 'super', text: 'تمزق نسيج الزمن بوابل من الصدمات السحرية!' }
+        ]
+      },
+      {
+        id: 'blaze_dragon',
+        name: 'إغنيس (التنين القرمزي)',
+        icon: '🐉',
+        universe: 'Boss Arena',
+        tier: 'Boss',
+        life: 1450,
+        attack: 128,
+        defence: 115,
+        speed: 10,
+        ai: 'boss',
+        builtin: true,
+        lore: 'تنين قرمزي أسطوري يحكم ساحة الزعماء بقوته الجهنمية وجناحيه.',
+        abilitiesText: 'نار وحرق شديد، طيران ومراوغة، غضب التنين عند انخفاض الطاقة، اختراق الدروع',
+        weaknessesText: 'ضعيف ضد الجليد والماء وطاقته تعتمد على الهجوم المستمر',
+        moves: [
+          { name: 'مخلب اللهب', dmg: 140, acc: 90, cost: 0, gain: 290, effect: 'burn', text: 'يمزق الهواء بمخلب مشتعل' },
+          { name: 'زئير الجحيم', dmg: 195, acc: 84, cost: 0, gain: 320, effect: 'pierce', text: 'ينفث لهباً يخترق أي دفاع' },
+          { name: 'جناح العاصفة', dmg: 160, acc: 86, cost: 0, gain: 340, effect: 'stun', text: 'يضرب بجناحه بقوة تدفع الخصم للوراء' },
+          { name: 'سوبرنوفا التنين', dmg: 430, acc: 92, cost: 1000, gain: 0, effect: 'super', text: 'يحول الساحة إلى جحيم قرمزي مدمّر!' }
+        ]
+      },
+      {
+        id: 'volt_dash',
+        name: 'زاك (البرق الحي)',
+        icon: '⚡',
+        universe: 'Cyber City',
+        tier: 'A',
+        life: 940,
+        attack: 105,
+        defence: 90,
+        speed: 13,
+        ai: 'aggressive',
+        builtin: true,
+        lore: 'مقاتل سيبراني يتحرك بسرعة البرق ويولد تيارات كهربائية عالية.',
+        abilitiesText: 'برق وكهرباء، شلل وصدمة، سرعة ومراوغة فائقة، ضربات حرجة',
+        weaknessesText: 'ضعيف ضد الهجمات الثقيلة والأرضية ولا يصمد في الدفاع الطويل',
+        moves: [
+          { name: 'صعقة خاطفة', dmg: 110, acc: 94, cost: 0, gain: 290, effect: 'none', text: 'يمرر تياراً سريعاً نحو الخصم' },
+          { name: 'اندفاع الرعد', dmg: 160, acc: 88, cost: 0, gain: 300, effect: 'crit', text: 'يتحول إلى شرارة ويضرب بسرعة الصوت' },
+          { name: 'حقل التداخل', dmg: 120, acc: 85, cost: 0, gain: 340, effect: 'stun', text: 'يشوّش حواس الخصم بصدمة كهربائية' },
+          { name: 'المليون فولت', dmg: 345, acc: 90, cost: 1000, gain: 0, effect: 'super', text: 'يستدعي صاعقة عملاقة من السماء!' }
+        ]
+      },
+      {
+        id: 'rookie_bot',
+        name: 'آلي التدريب (Bot-01)',
+        icon: '🤖',
+        universe: 'Training Stage',
+        tier: 'C',
+        life: 800,
+        attack: 82,
+        defence: 88,
+        speed: 6,
+        ai: 'defensive',
+        builtin: true,
+        lore: 'وحدة تدريب آلية مبرمجة لاختبار المقاتلين الجدد. هيكل معدني بسيط ونظام إصلاح ذاتي.',
+        abilitiesText: 'درع معدني، فحص وتجدد ذاتي بطيء، ضربة هيدروليكية',
+        weaknessesText: 'ضعيف ضد البرق والكهرباء وبطيء الاستجابة',
+        moves: [
+          { name: 'ضربة معدنية', dmg: 90, acc: 88, cost: 0, gain: 220, effect: 'none', text: 'ينفذ حركة تدريب روتينية' },
+          { name: 'دفع ميكانيكي', dmg: 125, acc: 82, cost: 0, gain: 260, effect: 'none', text: 'يدفع الخصم بذراعه الهيدروليكية' },
+          { name: 'فحص ذاتي', dmg: 40, acc: 100, cost: 0, gain: 300, effect: 'heal', text: 'يصلح بعض الأضرار السطحية' },
+          { name: 'التصريف الكامل', dmg: 240, acc: 85, cost: 1000, gain: 0, effect: 'super', text: 'يفرغ بطاريته في دفعة طاقة أخيرة!' }
+        ]
+      }
+    ];
+
+    // State
+    let roster = loadRoster();
+    let soundOn = true;
+    let audioCtx = null;
+    let battleMode = 'auto'; // 'auto' | 'manual'
+    let battleState = null;
+    let autoTimer = null;
+    let ladderState = null;
+    let appConfig = loadConfig();
+
+    function loadConfig() {
+      try {
+        const raw = localStorage.getItem(CONFIG_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        rosterUrl: './roster.json',
+        versionUrl: './version.json',
+        aiMode: 'none',
+        apiKey: '',
+        workerUrl: '',
+        model: 'gemini-2.5-flash'
+      };
+    }
+
+    function saveConfig() {
+      try {
+        localStorage.setItem(CONFIG_KEY, JSON.stringify(appConfig));
+      } catch (e) {}
+    }
+
+    function loadRoster() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length >= 2) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_ROSTER));
+    }
+
+    function saveRoster() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(roster));
+      } catch (e) {}
+    }
+
+    // Audio synthesizer (lightweight arcade blips, no external files)
+    function beep(freq = 320, dur = 0.08, type = 'square', vol = 0.05) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function sfxHit() { beep(180, 0.08, 'sawtooth', 0.06); }
+    function sfxCrit() { beep(420, 0.09, 'square', 0.06); setTimeout(() => beep(640, 0.08, 'square', 0.05), 60); }
+    function sfxSuper() { beep(260, 0.1, 'sawtooth', 0.07); setTimeout(() => beep(520, 0.12, 'sawtooth', 0.07), 80); setTimeout(() => beep(780, 0.18, 'triangle', 0.08), 170); }
+    function sfxKo() { beep(150, 0.25, 'sawtooth', 0.09); setTimeout(() => beep(95, 0.4, 'sawtooth', 0.08), 180); }
+    function sfxMiss() { beep(500, 0.05, 'sine', 0.03); }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function tierClass(tier) {
+      if (tier === 'S+') return 'tier-Sp';
+      if (tier === 'Boss') return 'tier-Boss';
+      if (['S', 'A', 'B', 'C'].includes(tier)) return 'tier-' + tier;
+      return 'tier-A';
+    }
+
+    // Smart Offline Lore & Ability Analyzer (Arabic + English)
+    const TRAIT_RULES = [
+      { id: 'fire', label: 'نار/حرق', kw: ['نار', 'لهب', 'حرق', 'جحيم', 'نيران', 'شمس', 'حرارة', 'fire', 'flame', 'burn', 'inferno', 'blaze'] },
+      { id: 'ice', label: 'جليد/تجميد', kw: ['جليد', 'ثلج', 'برد', 'تجميد', 'صقيع', 'ice', 'frost', 'freeze', 'cold', 'snow'] },
+      { id: 'lightning', label: 'برق/كهرباء', kw: ['برق', 'رعد', 'كهرباء', 'صعقة', 'فولت', 'صاعقة', 'lightning', 'thunder', 'electric', 'volt', 'shock'] },
+      { id: 'shadow', label: 'ظل/تخفي', kw: ['ظل', 'ظلام', 'خفي', 'تخفي', 'نينجا', 'ليل', 'شبح', 'shadow', 'dark', 'stealth', 'ninja', 'phantom'] },
+      { id: 'time', label: 'زمن/تلاعب', kw: ['زمن', 'وقت', 'ساعة', 'توقف', 'تأخير', 'time', 'chrono', 'temporal', 'clock'] },
+      { id: 'magic', label: 'سحر/أثير', kw: ['سحر', 'أثير', 'تعويذة', 'ساحر', 'روح', 'طاقة', 'magic', 'arcane', 'spell', 'mystic', 'soul'] },
+      { id: 'blade', label: 'سيف/قطع', kw: ['سيف', 'نصل', 'شفرة', 'قطع', 'سكين', 'خنجر', 'sword', 'blade', 'slash', 'katana'] },
+      { id: 'poison', label: 'سم/إضعاف', kw: ['سم', 'تسمم', 'مسموم', 'حمض', 'طاعون', 'poison', 'toxic', 'venom', 'acid'] },
+      { id: 'pierce', label: 'اختراق الدروع', kw: ['اختراق', 'يخترق', 'كسر الدرع', 'ضربة نافذة', 'pierce', 'armor break', 'penetrat'] },
+      { id: 'stun', label: 'شلل/صدمة', kw: ['شلل', 'صدمة', 'تثبيت', 'إرباك', 'زلزال', 'stun', 'paralyz', 'shockwave', 'freeze'] },
+      { id: 'flight', label: 'طيران/رشاقة', kw: ['طيران', 'يطير', 'جناح', 'مراوغة', 'خفة', 'سريع', 'سرعة', 'fly', 'flight', 'wing', 'dodge', 'agil', 'fast', 'speed'] },
+      { id: 'armor', label: 'درع/صلابة', kw: ['درع', 'فولاذ', 'حديد', 'صلب', 'مدرع', 'ثقيل', 'عملاق', 'armor', 'iron', 'steel', 'heavy', 'titan', 'tank'] },
+      { id: 'regen', label: 'تجدد/شفاء', kw: ['تجدد', 'شفاء', 'إصلاح', 'تعافي', 'علاج', 'regen', 'heal', 'repair', 'recover'] },
+      { id: 'drain', label: 'امتصاص طاقة', kw: ['امتصاص', 'سحب', 'مصاص', 'استنزاف', 'drain', 'absorb', 'vampir', 'lifesteal'] },
+      { id: 'reflect', label: 'عكس الضرر', kw: ['عكس', 'رد الهجوم', 'صد', 'حاجز', 'شوكي', 'reflect', 'counter', 'barrier', 'thorns'] },
+      { id: 'berserk', label: 'غضب القتال', kw: ['غضب', 'جنون', 'تنين', 'انفجار داخلي', 'يزداد قوة', 'berserk', 'rage', 'fury', 'dragon'] }
+    ];
+
+    function analyzeFighterText(lore = '', abilities = '', weaknesses = '') {
+      const fullPos = `${lore} ${abilities}`.toLowerCase();
+      const weakText = `${weaknesses}`.toLowerCase();
+
+      const traits = [];
+      const traitIds = new Set();
+      TRAIT_RULES.forEach(r => {
+        if (r.kw.some(k => fullPos.includes(k))) {
+          traits.push({ id: r.id, label: r.label });
+          traitIds.add(r.id);
+        }
+      });
+
+      const weakTags = [];
+      const weakIds = new Set();
+      TRAIT_RULES.forEach(r => {
+        if (r.kw.some(k => weakText.includes(k))) {
+          weakTags.push({ id: r.id, label: r.label });
+          weakIds.add(r.id);
+        }
+      });
+
+      // Extract passive effects
+      const passives = [];
+      if (traitIds.has('regen')) passives.push({ id: 'regen', label: '🌿 تجدد ذاتي (+3% HP/دور)' });
+      if (traitIds.has('flight')) passives.push({ id: 'evasion', label: '🦅 مراوغة إضافية (+9% تفادي)' });
+      if (traitIds.has('reflect')) passives.push({ id: 'reflect', label: '🛡️ عكس الضرر (12% رد هجوم)' });
+      if (traitIds.has('berserk')) passives.push({ id: 'berserk', label: '💢 غضب عند الخطر (+22% هجوم تحت 35% HP)' });
+      if (traitIds.has('drain')) passives.push({ id: 'drain', label: '🩸 امتصاص حيوي بالهجوم' });
+      if (traitIds.has('pierce')) passives.push({ id: 'pierce', label: '🗡️ تجاهل جزء من الدفاع' });
+
+      // Stat suggestions from text
+      let lifeDelta = 0, atkDelta = 0, defDelta = 0, spdDelta = 0;
+      if (fullPos.match(/أسطوري|زعيم|لا يقهر|خالد|تنين|god|boss|legend|immortal/)) { lifeDelta += 250; atkDelta += 18; defDelta += 12; }
+      if (traitIds.has('armor')) { lifeDelta += 150; defDelta += 18; spdDelta -= 2; }
+      if (traitIds.has('flight') || traitIds.has('shadow')) { spdDelta += 3; }
+      if (traitIds.has('fire') || traitIds.has('lightning') || traitIds.has('blade')) { atkDelta += 10; }
+      if (weakText.match(/بطيء|ثقيل|slow/)) { spdDelta -= 2; }
+      if (weakText.match(/ضعيف|هش|fragile/)) { defDelta -= 12; lifeDelta -= 100; }
+
+      return { traits, traitIds: [...traitIds], weakTags, weakIds: [...weakIds], passives, statDelta: { lifeDelta, atkDelta, defDelta, spdDelta } };
+    }
+
+    function getProfile(f) {
+      return analyzeFighterText(f.lore || '', f.abilitiesText || '', f.weaknessesText || '');
+    }
+
+    function getFighter(id) {
+      return roster.find(f => f.id === id) || roster[0];
+    }
+
+    function updateTacticalAnalysis() {
+      const f1 = getFighter(document.getElementById('p1Select').value);
+      const f2 = getFighter(document.getElementById('p2Select').value);
+      const p1Prof = getProfile(f1);
+      const p2Prof = getProfile(f2);
+
+      const notes = [];
+      let score1 = (f1.life * 0.4) + (f1.attack * 5) + (f1.defence * 3.5) + (f1.speed * 18) + (p1Prof.passives.length * 45);
+      let score2 = (f2.life * 0.4) + (f2.attack * 5) + (f2.defence * 3.5) + (f2.speed * 18) + (p2Prof.passives.length * 45);
+
+      // Weakness exploits
+      const p1HitsWeak = p1Prof.traits.filter(t => p2Prof.weakIds.includes(t.id));
+      const p2HitsWeak = p2Prof.traits.filter(t => p1Prof.weakIds.includes(t.id));
+
+      if (p1HitsWeak.length > 0) {
+        score1 += p1HitsWeak.length * 140;
+        notes.push(`🎯 <strong>أفضلية لـ ${f1.name}:</strong> قدرته (${p1HitsWeak.map(x => x.label).join('، ')}) تضرب نقطة ضعف ${f2.name} مباشرة (+25% ضرر!).`);
+      }
+      if (p2HitsWeak.length > 0) {
+        score2 += p2HitsWeak.length * 140;
+        notes.push(`🎯 <strong>أفضلية لـ ${f2.name}:</strong> قدرته (${p2HitsWeak.map(x => x.label).join('، ')}) تضرب نقطة ضعف ${f1.name} مباشرة (+25% ضرر!).`);
+      }
+
+      if (f1.speed - f2.speed >= 3) notes.push(`💨 <strong>تفوق سرعة:</strong> ${f1.name} سيبدأ غالباً أولاً وفرصة مراوغته أعلى.`);
+      else if (f2.speed - f1.speed >= 3) notes.push(`💨 <strong>تفوق سرعة:</strong> ${f2.name} سيبدأ غالباً أولاً وفرصة مراوغته أعلى.`);
+
+      if (p1Prof.passives.length > 0) notes.push(`✨ <strong>سمات ${f1.name}:</strong> ${p1Prof.passives.map(p => p.label).join(' • ')}`);
+      if (p2Prof.passives.length > 0) notes.push(`✨ <strong>سمات ${f2.name}:</strong> ${p2Prof.passives.map(p => p.label).join(' • ')}`);
+
+      if (notes.length === 0) notes.push('المواجهة متكافئة نظرياً — الفيصل هو توقيت الضربات القاضية وتراكم الطاقة.');
+
+      const total = Math.max(1, score1 + score2);
+      const p1Pct = Math.max(12, Math.min(88, Math.round((score1 / total) * 100)));
+      const p2Pct = 100 - p1Pct;
+
+      document.getElementById('probP1Bar').style.width = p1Pct + '%';
+      document.getElementById('probLabel').textContent = `${f1.icon} ${p1Pct}% — ${p2Pct}% ${f2.icon}`;
+      document.getElementById('tacticalNotes').innerHTML = notes.map(n => `<div class="tactical-note">${n}</div>`).join('');
+    }
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + target));
+        if (target === 'roster') renderRoster();
+        if (target === 'ladder') renderLadder();
+      });
+    });
+
+    document.getElementById('soundToggle').addEventListener('click', (e) => {
+      soundOn = !soundOn;
+      e.currentTarget.textContent = soundOn ? '🔊 الصوت' : '🔇 صامت';
+      if (soundOn) beep(440, 0.06, 'sine', 0.04);
+    });
+
+    // Mode toggle
+    document.querySelectorAll('.mode-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        battleMode = pill.dataset.mode;
+        document.querySelectorAll('.mode-pill').forEach(p => p.classList.toggle('active', p === pill));
+        document.getElementById('speedSelect').style.display = battleMode === 'manual' ? 'none' : '';
+      });
+    });
+
+    // Populate selectors
+    function populateSelects() {
+      const p1Sel = document.getElementById('p1Select');
+      const p2Sel = document.getElementById('p2Select');
+      const ladSel = document.getElementById('ladderFighterSelect');
+      const prev1 = p1Sel.value;
+      const prev2 = p2Sel.value;
+      const prevLad = ladSel.value;
+
+      const options = roster.map(f => `<option value="${f.id}">${f.icon} ${f.name} [${f.tier}]</option>`).join('');
+      p1Sel.innerHTML = options;
+      p2Sel.innerHTML = options;
+      ladSel.innerHTML = options;
+
+      p1Sel.value = roster.some(f => f.id === prev1) ? prev1 : roster[0].id;
+      p2Sel.value = roster.some(f => f.id === prev2) ? prev2 : (roster[1] ? roster[1].id : roster[0].id);
+      ladSel.value = roster.some(f => f.id === prevLad) ? prevLad : roster[0].id;
+
+      updatePreviews();
+    }
+
+    function updatePreviews() {
+      const f1 = getFighter(document.getElementById('p1Select').value);
+      const f2 = getFighter(document.getElementById('p2Select').value);
+
+      document.getElementById('p1TierBadge').innerHTML = `<span class="badge ${tierClass(f1.tier)}">${f1.tier}</span>`;
+      document.getElementById('p2TierBadge').innerHTML = `<span class="badge ${tierClass(f2.tier)}">${f2.tier}</span>`;
+
+      document.getElementById('p1Preview').innerHTML = `
+        <span class="badge">HP ${f1.life}</span>
+        <span class="badge">ATK ${f1.attack}%</span>
+        <span class="badge">DEF ${f1.defence}%</span>
+        <span class="badge">SPD ${f1.speed}</span>
+      `;
+      document.getElementById('p2Preview').innerHTML = `
+        <span class="badge">HP ${f2.life}</span>
+        <span class="badge">ATK ${f2.attack}%</span>
+        <span class="badge">DEF ${f2.defence}%</span>
+        <span class="badge">SPD ${f2.speed}</span>
+      `;
+      updateTacticalAnalysis();
+    }
+
+    document.getElementById('p1Select').addEventListener('change', updatePreviews);
+    document.getElementById('p2Select').addEventListener('change', updatePreviews);
+
+    document.getElementById('randomMatchBtn').addEventListener('click', () => {
+      if (roster.length < 2) return;
+      const i1 = Math.floor(Math.random() * roster.length);
+      let i2 = Math.floor(Math.random() * roster.length);
+      while (i2 === i1) i2 = Math.floor(Math.random() * roster.length);
+      document.getElementById('p1Select').value = roster[i1].id;
+      document.getElementById('p2Select').value = roster[i2].id;
+      updatePreviews();
+      showToast('تم اختيار مواجهة عشوائية!');
+    });
+
+    // Battle Log helpers
+    function addLog(text, cls = '') {
+      const box = document.getElementById('battleLog');
+      const div = document.createElement('div');
+      div.className = 'log-entry ' + cls;
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    document.getElementById('clearLogBtn').addEventListener('click', () => {
+      document.getElementById('battleLog').innerHTML = '<div class="log-entry system">تم مسح السجل.</div>';
+    });
+
+    document.getElementById('copyLogBtn').addEventListener('click', () => {
+      const text = Array.from(document.querySelectorAll('#battleLog .log-entry')).map(e => e.textContent).join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('تم نسخ سجل القتال!')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('تم نسخ سجل القتال!'); } catch (e) { showToast('تعذر النسخ'); }
+      ta.remove();
+    }
+
+    // Core M.U.G.E.N Combat Engine
+    function cloneFighterState(f) {
+      return {
+        data: f,
+        profile: getProfile(f),
+        hp: f.life,
+        maxHp: f.life,
+        power: 0,
+        maxPower: 3000,
+        wins: 0,
+        burn: 0,
+        stun: false,
+        totalDmg: 0,
+        maxHit: 0
+      };
+    }
+
+    function stopAuto() {
+      if (autoTimer) {
+        clearTimeout(autoTimer);
+        autoTimer = null;
+      }
+      document.getElementById('stopBtn').classList.add('hidden');
+      document.getElementById('startBtn').disabled = false;
+    }
+
+    function startBattle(overrideP1 = null, overrideP2 = null, isLadder = false) {
+      stopAuto();
+      const f1 = overrideP1 || getFighter(document.getElementById('p1Select').value);
+      const f2 = overrideP2 || getFighter(document.getElementById('p2Select').value);
+
+      battleState = {
+        p1: cloneFighterState(f1),
+        p2: cloneFighterState(f2),
+        round: 1,
+        turn: 1,
+        maxRoundsToWin: 2,
+        phase: 'fighting', // 'fighting' | 'over'
+        awaitingManual: false,
+        isLadder
+      };
+
+      document.getElementById('resultCard').classList.add('hidden');
+      document.getElementById('battleLog').innerHTML = '';
+      addLog(`⚔️ مواجهة: ${f1.icon} ${f1.name} ضد ${f2.icon} ${f2.name}`, 'system');
+      addLog(`🔔 الجولة 1 — قتال! (FIGHT!)`, 'system');
+      beep(520, 0.12, 'triangle', 0.06);
+
+      renderHud();
+
+      if (battleMode === 'ai') {
+        document.getElementById('manualControls').classList.add('hidden');
+        document.getElementById('stopBtn').classList.remove('hidden');
+        document.getElementById('startBtn').disabled = true;
+        runAiArbiterBattle(f1, f2);
+        return;
+      }
+
+      if (battleMode === 'manual') {
+        document.getElementById('manualControls').classList.remove('hidden');
+        document.getElementById('stopBtn').classList.add('hidden');
+        battleState.awaitingManual = true;
+        renderManualMoves();
+      } else {
+        document.getElementById('manualControls').classList.add('hidden');
+        document.getElementById('stopBtn').classList.remove('hidden');
+        document.getElementById('startBtn').disabled = true;
+        scheduleNextAutoTurn();
+      }
+    }
+
+    function renderHud() {
+      if (!battleState) return;
+      const { p1, p2, round, turn } = battleState;
+
+      document.getElementById('hudP1Name').textContent = `${p1.data.icon} ${p1.data.name}`;
+      document.getElementById('hudP2Name').textContent = `${p2.data.icon} ${p2.data.name}`;
+      document.getElementById('hudP1HpText').textContent = `${Math.max(0, Math.round(p1.hp))} / ${p1.maxHp}`;
+      document.getElementById('hudP2HpText').textContent = `${Math.max(0, Math.round(p2.hp))} / ${p2.maxHp}`;
+
+      const p1Pct = Math.max(0, Math.min(100, (p1.hp / p1.maxHp) * 100));
+      const p2Pct = Math.max(0, Math.min(100, (p2.hp / p2.maxHp) * 100));
+
+      const bar1 = document.getElementById('hudP1HpBar');
+      const bar2 = document.getElementById('hudP2HpBar');
+      bar1.style.width = p1Pct + '%';
+      bar2.style.width = p2Pct + '%';
+      bar1.className = 'hp-fill' + (p1Pct <= 25 ? ' low' : p1Pct <= 55 ? ' warn' : '');
+      bar2.className = 'hp-fill' + (p2Pct <= 25 ? ' low' : p2Pct <= 55 ? ' warn' : '');
+
+      document.getElementById('hudP1PowBar').style.width = Math.min(100, (p1.power / p1.maxPower) * 100) + '%';
+      document.getElementById('hudP2PowBar').style.width = Math.min(100, (p2.power / p2.maxPower) * 100) + '%';
+
+      document.getElementById('hudP1Dots').innerHTML = [0, 1].map(i => `<span class="dot ${p1.wins > i ? 'win' : ''}"></span>`).join('') + `<span style="font-size:10px;color:var(--muted);margin-right:4px;">طاقة: ${Math.floor(p1.power / 1000)}/3</span>`;
+      document.getElementById('hudP2Dots').innerHTML = `<span style="font-size:10px;color:var(--muted);margin-left:4px;">طاقة: ${Math.floor(p2.power / 1000)}/3</span>` + [0, 1].map(i => `<span class="dot ${p2.wins > i ? 'win' : ''}"></span>`).join('');
+
+      document.getElementById('hudRound').textContent = `R${round}`;
+      document.getElementById('hudTurn').textContent = battleState.phase === 'over' ? 'انتهت' : `دور ${turn}`;
+
+      const s1 = [];
+      if (p1.burn > 0) s1.push(`🔥 حرق/سم (${p1.burn})`);
+      if (p1.stun) s1.push('💫 مشلول');
+      const s2 = [];
+      if (p2.burn > 0) s2.push(`🔥 حرق/سم (${p2.burn})`);
+      if (p2.stun) s2.push('💫 مشلول');
+      document.getElementById('hudP1Status').textContent = s1.join(' • ');
+      document.getElementById('hudP2Status').textContent = s2.join(' • ');
+    }
+
+    function pickAiMove(attacker, defender) {
+      const moves = attacker.data.moves;
+      const affordable = moves.filter(m => m.cost <= attacker.power);
+      const supers = affordable.filter(m => m.cost > 0);
+      const style = attacker.data.ai || 'balanced';
+
+      if (supers.length > 0) {
+        const chance = style === 'boss' ? 0.65 : style === 'aggressive' ? 0.55 : defender.hp < 350 ? 0.75 : 0.4;
+        if (Math.random() < chance) return supers[0];
+      }
+
+      const normals = affordable.filter(m => m.cost === 0);
+      if (style === 'defensive' && attacker.hp < attacker.maxHp * 0.5) {
+        const healMove = normals.find(m => m.effect === 'heal' || m.effect === 'drain');
+        if (healMove && Math.random() < 0.6) return healMove;
+      }
+      if (style === 'aggressive' || style === 'boss') {
+        const sorted = [...normals].sort((a, b) => b.dmg - a.dmg);
+        return Math.random() < 0.65 ? sorted[0] : normals[Math.floor(Math.random() * normals.length)];
+      }
+      return normals[Math.floor(Math.random() * normals.length)];
+    }
+
+    function executeAction(attacker, defender, move, sideCls) {
+      if (battleState.phase !== 'fighting') return;
+
+      // Passive: Regeneration from lore/abilities
+      if (attacker.profile && attacker.profile.passives.some(p => p.id === 'regen') && attacker.hp > 0 && attacker.hp < attacker.maxHp) {
+        const reg = Math.max(12, Math.round(attacker.maxHp * 0.03));
+        attacker.hp = Math.min(attacker.maxHp, attacker.hp + reg);
+        addLog(`🌿 تجدد ذاتي: ${attacker.data.name} يستعيد +${reg} HP بفضل قدرته!`, 'passive');
+      }
+
+      // Apply Burn / Poison DoT before acting
+      if (attacker.burn > 0) {
+        const dot = Math.round(attacker.maxHp * 0.04);
+        attacker.hp = Math.max(0, attacker.hp - dot);
+        attacker.burn--;
+        addLog(`🔥 ${attacker.data.name} يتأثر بالضرر المستمر (-${dot} HP).`, sideCls);
+        if (attacker.hp <= 0) return;
+      }
+
+      if (attacker.stun) {
+        attacker.stun = false;
+        addLog(`💫 ${attacker.data.name} لا يستطيع التحرك في هذا الدور بسبب الصدمة!`, 'miss');
+        return;
+      }
+
+      if (move.cost > 0) {
+        attacker.power = Math.max(0, attacker.power - move.cost);
+      } else {
+        attacker.power = Math.min(attacker.maxPower, attacker.power + (move.gain || 250));
+      }
+
+      // Dodge check based on speed gap + flight/evasion passive
+      const speedDiff = defender.data.speed - attacker.data.speed;
+      const evasionBonus = (defender.profile && defender.profile.passives.some(p => p.id === 'evasion')) ? 9 : 0;
+      const dodgeChance = Math.max(0, Math.min(30, speedDiff * 2.4 + evasionBonus));
+      const hitRoll = Math.random() * 100;
+
+      if (hitRoll > move.acc || Math.random() * 100 < dodgeChance) {
+        sfxMiss();
+        addLog(`💨 ${attacker.data.name} استخدم [${move.name}] لكن ${defender.data.name} تفاداها ببراعة!`, 'miss');
+        return;
+      }
+
+      // Damage calculation (M.U.G.E.N style Attack / Defence + Lore Synergies)
+      let atkRatio = attacker.data.attack / 100;
+      const isBerserk = attacker.profile && attacker.profile.passives.some(p => p.id === 'berserk') && (attacker.hp / attacker.maxHp) < 0.35;
+      if (isBerserk) atkRatio *= 1.22;
+
+      const hasPiercePassive = attacker.profile && attacker.profile.passives.some(p => p.id === 'pierce');
+      const defFactor = (move.effect === 'pierce' || hasPiercePassive) ? Math.max(0.85, 100 / Math.max(40, defender.data.defence * 0.78)) : (100 / Math.max(40, defender.data.defence));
+      const variance = 0.9 + Math.random() * 0.22;
+      let dmg = Math.round(move.dmg * atkRatio * defFactor * variance);
+
+      // Weakness exploit from analyzed lore & abilities!
+      let weakHit = null;
+      if (attacker.profile && defender.profile) {
+        const hitTag = attacker.profile.traits.find(t => defender.profile.weakIds.includes(t.id));
+        if (hitTag && Math.random() < 0.65) {
+          dmg = Math.round(dmg * 1.25);
+          weakHit = hitTag.label;
+        }
+      }
+
+      const isCrit = move.effect === 'crit' ? Math.random() < 0.35 : Math.random() < 0.12;
+      if (isCrit) dmg = Math.round(dmg * 1.38);
+
+      defender.hp = Math.max(0, defender.hp - dmg);
+
+      // Passive drain from lore
+      if (attacker.profile && attacker.profile.passives.some(p => p.id === 'drain') && move.effect !== 'drain') {
+        const passiveDrain = Math.round(dmg * 0.14);
+        attacker.hp = Math.min(attacker.maxHp, attacker.hp + passiveDrain);
+      }
+
+      // Passive reflect/counter shield
+      if (defender.hp > 0 && defender.profile && defender.profile.passives.some(p => p.id === 'reflect') && Math.random() < 0.45) {
+        const refl = Math.max(10, Math.round(dmg * 0.12));
+        attacker.hp = Math.max(0, attacker.hp - refl);
+        addLog(`🛡️ عكس الضرر! درع ${defender.data.name} يرد -${refl} HP على ${attacker.data.name}!`, 'passive');
+      }
+      defender.power = Math.min(defender.maxPower, defender.power + Math.round(dmg * 0.85));
+      attacker.totalDmg += dmg;
+      if (dmg > attacker.maxHit) attacker.maxHit = dmg;
+
+      let extra = '';
+      if (move.effect === 'heal') {
+        const healAmt = Math.round(attacker.maxHp * 0.12);
+        attacker.hp = Math.min(attacker.maxHp, attacker.hp + healAmt);
+        extra = ` (+${healAmt} شفاء)`;
+      } else if (move.effect === 'drain') {
+        const drainAmt = Math.round(dmg * 0.45);
+        attacker.hp = Math.min(attacker.maxHp, attacker.hp + drainAmt);
+        extra = ` (امتص +${drainAmt} HP)`;
+      } else if (move.effect === 'burn' && Math.random() < 0.55) {
+        defender.burn = 2;
+        extra = ' (أُصيب بحرق/سم!)';
+      } else if (move.effect === 'stun' && Math.random() < 0.38) {
+        defender.stun = true;
+        extra = ' (أُصيب بشلل لحظي!)';
+      }
+
+      if (move.effect === 'super') {
+        sfxSuper();
+        addLog(`⚡ ضربة قاضية! ${attacker.data.icon} ${attacker.data.name}: [${move.name}] — ${move.text} (-${dmg} HP)${isCrit ? ' [ضربة حرجة!]' : ''}${extra}`, 'super');
+      } else if (isCrit) {
+        sfxCrit();
+        addLog(`💥 ضربة حرجة! ${attacker.data.icon} ${attacker.data.name} استخدم [${move.name}] وسبّب -${dmg} HP${extra}`, 'crit');
+      } else if (weakHit) {
+        sfxCrit();
+        addLog(`🎯 نقطة ضعف (${weakHit})! ${attacker.data.icon} ${attacker.data.name}: [${move.name}] — ${move.text} (-${dmg} HP)${isBerserk ? ' [غضب!]' : ''}${extra}`, 'synergy');
+      } else {
+        sfxHit();
+        addLog(`${attacker.data.icon} ${attacker.data.name}: [${move.name}] — ${move.text} (-${dmg} HP)${isBerserk ? ' [غضب!]' : ''}${extra}`, sideCls);
+      }
+    }
+
+    function checkRoundEnd() {
+      const { p1, p2 } = battleState;
+      if (p1.hp > 0 && p2.hp > 0) return false;
+
+      sfxKo();
+      if (p1.hp <= 0 && p2.hp <= 0) {
+        addLog(`😵 ضربة مزدوجة! تعادل في الجولة ${battleState.round}!`, 'ko');
+      } else if (p2.hp <= 0) {
+        p1.wins++;
+        addLog(`🏆 K.O.! ${p1.data.icon} ${p1.data.name} يفوز بالجولة ${battleState.round}!`, 'ko');
+      } else {
+        p2.wins++;
+        addLog(`🏆 K.O.! ${p2.data.icon} ${p2.data.name} يفوز بالجولة ${battleState.round}!`, 'ko');
+      }
+
+      renderHud();
+
+      if (p1.wins >= battleState.maxRoundsToWin || p2.wins >= battleState.maxRoundsToWin) {
+        finishMatch();
+      } else {
+        // Next round
+        battleState.round++;
+        battleState.turn = 1;
+        p1.hp = p1.maxHp; p2.hp = p2.maxHp;
+        p1.burn = 0; p2.burn = 0;
+        p1.stun = false; p2.stun = false;
+        // Keep power between rounds like classic M.U.G.E.N!
+        addLog(`🔔 الجولة ${battleState.round} — قتال! (الطاقة محفوظة من الجولة السابقة)`, 'system');
+        renderHud();
+        if (battleMode === 'manual') {
+          battleState.awaitingManual = true;
+          renderManualMoves();
+        } else {
+          autoTimer = setTimeout(runAutoTurn, Number(document.getElementById('speedSelect').value) + 350);
+        }
+      }
+      return true;
+    }
+
+    function finishMatch() {
+      stopAuto();
+      battleState.phase = 'over';
+      battleState.awaitingManual = false;
+      document.getElementById('manualControls').classList.add('hidden');
+
+      const { p1, p2 } = battleState;
+      const p1Won = p1.wins > p2.wins;
+      const winner = p1Won ? p1 : p2;
+
+      document.getElementById('resultTitle').textContent = `🥇 الفائز: ${winner.data.icon} ${winner.data.name}`;
+      document.getElementById('resultStats').innerHTML = `
+        <span>النتيجة: ${p1.wins} - ${p2.wins}</span>
+        <span>إجمالي ضرر P1: ${p1.totalDmg}</span>
+        <span>إجمالي ضرر P2: ${p2.totalDmg}</span>
+        <span>أقوى ضربة: ${Math.max(p1.maxHit, p2.maxHit)} HP</span>
+      `;
+      document.getElementById('resultCard').classList.remove('hidden');
+
+      if (battleState.isLadder && ladderState) {
+        if (p1Won) {
+          ladderState.stage++;
+          if (ladderState.stage >= ladderState.opponents.length) {
+            ladderState.status = 'champion';
+            showToast('🏆 مبروك! أصبحت بطل الآركيد!');
+          } else {
+            showToast(`تقدمت إلى المرحلة ${ladderState.stage + 1}!`);
+          }
+        } else {
+          ladderState.status = 'failed';
+          showToast('خسرت في الآركيد — حاول مجدداً!');
+        }
+        renderLadder();
+      }
+    }
+
+    function runAutoTurn() {
+      if (!battleState || battleState.phase !== 'fighting') return;
+      const { p1, p2 } = battleState;
+
+      // Higher speed attacks first (with slight randomness)
+      const p1First = (p1.data.speed + Math.random() * 4) >= (p2.data.speed + Math.random() * 4);
+      const first = p1First ? p1 : p2;
+      const second = p1First ? p2 : p1;
+      const firstCls = p1First ? 'p1' : 'p2';
+      const secondCls = p1First ? 'p2' : 'p1';
+
+      executeAction(first, second, pickAiMove(first, second), firstCls);
+      renderHud();
+      if (checkRoundEnd()) return;
+
+      executeAction(second, first, pickAiMove(second, first), secondCls);
+      battleState.turn++;
+      renderHud();
+      if (checkRoundEnd()) return;
+
+      scheduleNextAutoTurn();
+    }
+
+    function scheduleNextAutoTurn() {
+      const delay = Number(document.getElementById('speedSelect').value) || 420;
+      autoTimer = setTimeout(runAutoTurn, delay);
+    }
+
+    function renderManualMoves() {
+      const bar = document.getElementById('manualControls');
+      if (!battleState || battleState.phase !== 'fighting') {
+        bar.classList.add('hidden');
+        return;
+      }
+      const p1 = battleState.p1;
+      bar.innerHTML = p1.data.moves.map((m, idx) => {
+        const disabled = m.cost > p1.power || !battleState.awaitingManual;
+        const isSuper = m.cost > 0;
+        return `
+          <button class="move-btn ${isSuper ? 'super' : ''}" data-move-idx="${idx}" ${disabled ? 'disabled' : ''} type="button">
+            <div class="move-name">
+              <span>${isSuper ? '⚡ ' : ''}${m.name}</span>
+              <span style="font-size:11px; color:${isSuper ? 'var(--gold)' : 'var(--cyan)'};">${m.dmg} DMG</span>
+            </div>
+            <div class="move-meta">دقة ${m.acc}% ${m.cost > 0 ? `• تكلفة ${m.cost / 1000} بار` : `• شحن +${m.gain}`}</div>
+          </button>
+        `;
+      }).join('');
+
+      bar.querySelectorAll('.move-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.moveIdx);
+          handleManualMove(idx);
+        });
+      });
+    }
+
+    function handleManualMove(moveIdx) {
+      if (!battleState || !battleState.awaitingManual || battleState.phase !== 'fighting') return;
+      battleState.awaitingManual = false;
+      const { p1, p2 } = battleState;
+      const move = p1.data.moves[moveIdx];
+
+      executeAction(p1, p2, move, 'p1');
+      renderHud();
+      if (checkRoundEnd()) return;
+
+      renderManualMoves();
+      setTimeout(() => {
+        if (!battleState || battleState.phase !== 'fighting') return;
+        executeAction(p2, p1, pickAiMove(p2, p1), 'p2');
+        battleState.turn++;
+        renderHud();
+        if (checkRoundEnd()) return;
+        battleState.awaitingManual = true;
+        renderManualMoves();
+      }, 320);
+    }
+
+    document.getElementById('startBtn').addEventListener('click', () => startBattle());
+    document.getElementById('rematchBtn').addEventListener('click', () => {
+      if (battleState) startBattle(battleState.p1.data, battleState.p2.data, battleState.isLadder);
+    });
+    document.getElementById('stopBtn').addEventListener('click', () => {
+      stopAuto();
+      addLog('⏸ تم إيقاف القتال مؤقتاً.', 'system');
+    });
+
+    // ROSTER TAB RENDERING & CRUD
+    function renderRoster() {
+      document.getElementById('rosterCount').textContent = roster.length;
+      const grid = document.getElementById('rosterGrid');
+      grid.innerHTML = roster.map(f => `
+        <div class="char-card">
+          <div class="char-head">
+            <div class="char-avatar">${f.icon}</div>
+            <div style="min-width:0; flex:1;">
+              <div class="char-name">${f.name}</div>
+              <div class="char-sub">${f.universe}</div>
+            </div>
+            <span class="badge ${tierClass(f.tier)}">${f.tier}</span>
+          </div>
+          <div class="stat-bars">
+            <span>الحياة: <strong>${f.life}</strong></span>
+            <span>السرعة: <strong>${f.speed}</strong></span>
+            <span>الهجوم: <strong>${f.attack}%</strong></span>
+            <span>الدفاع: <strong>${f.defence}%</strong></span>
+          </div>
+          <div class="tag-row">
+            ${getProfile(f).traits.slice(0, 3).map(t => `<span class="tag-pill">${t.label}</span>`).join('')}
+            ${getProfile(f).weakTags.slice(0, 2).map(w => `<span class="tag-pill weak">ضعف: ${w.label}</span>`).join('')}
+          </div>
+          <div class="char-actions">
+            <button class="btn btn-secondary" data-act="p1" data-id="${f.id}" type="button">كـ P1</button>
+            <button class="btn btn-secondary" data-act="edit" data-id="${f.id}" type="button">تعديل</button>
+            <button class="btn btn-danger" data-act="del" data-id="${f.id}" type="button">حذف</button>
+          </div>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.id;
+          const act = btn.dataset.act;
+          if (act === 'p1') {
+            document.getElementById('p1Select').value = id;
+            updatePreviews();
+            document.querySelector('[data-tab="arena"]').click();
+            showToast('تم اختيار المقاتل كلاعب 1');
+          } else if (act === 'edit') {
+            openFighterModal(getFighter(id));
+          } else if (act === 'del') {
+            if (roster.length <= 2) {
+              showToast('يجب أن يبقى مقاتلان على الأقل!');
+              return;
+            }
+            roster = roster.filter(x => x.id !== id);
+            saveRoster();
+            applyConfigToUi();
+    populateSelects();
+            renderRoster();
+            showToast('تم حذف المقاتل');
+          }
+        });
+      });
+    }
+
+    function openFighterModal(fighter = null) {
+      document.getElementById('fighterModalTitle').textContent = fighter ? 'تعديل المقاتل' : 'إضافة مقاتل جديد';
+      document.getElementById('editFighterId').value = fighter ? fighter.id : '';
+      document.getElementById('fName').value = fighter ? fighter.name : '';
+      document.getElementById('fIcon').value = fighter ? fighter.icon : '🔥';
+      document.getElementById('fUniverse').value = fighter ? fighter.universe : 'Custom';
+      document.getElementById('fTier').value = fighter ? fighter.tier : 'A';
+      document.getElementById('fLife').value = fighter ? fighter.life : 1000;
+      document.getElementById('fAttack').value = fighter ? fighter.attack : 100;
+      document.getElementById('fDefence').value = fighter ? fighter.defence : 100;
+      document.getElementById('fSpeed').value = fighter ? fighter.speed : 8;
+      document.getElementById('fAi').value = fighter ? fighter.ai : 'balanced';
+      document.getElementById('fMove1').value = fighter ? fighter.moves[0].name : 'ضربة سريعة';
+      document.getElementById('fMove2').value = fighter ? fighter.moves[1].name : 'موجة الطاقة';
+      document.getElementById('fMove3').value = fighter ? (fighter.moves[3] ? fighter.moves[3].name : fighter.moves[2].name) : 'الانفجار الأقصى';
+      document.getElementById('fLore').value = fighter ? (fighter.lore || '') : '';
+      document.getElementById('fAbilities').value = fighter ? (fighter.abilitiesText || '') : '';
+      document.getElementById('fWeaknesses').value = fighter ? (fighter.weaknessesText || '') : '';
+      document.getElementById('analyzerPreview').classList.add('hidden');
+      document.getElementById('fighterModal').classList.add('open');
+    }
+
+    document.getElementById('analyzeBtn').addEventListener('click', () => {
+      const lore = document.getElementById('fLore').value;
+      const abil = document.getElementById('fAbilities').value;
+      const weak = document.getElementById('fWeaknesses').value;
+      if (!lore.trim() && !abil.trim() && !weak.trim()) {
+        showToast('اكتب وصفاً أو قدرات أولاً للتحليل!');
+        return;
+      }
+      const res = analyzeFighterText(lore, abil, weak);
+      const box = document.getElementById('analyzerPreview');
+      box.classList.remove('hidden');
+
+      const d = res.statDelta;
+      const deltaText = [
+        d.lifeDelta ? `حياة ${d.lifeDelta > 0 ? '+' : ''}${d.lifeDelta}` : '',
+        d.atkDelta ? `هجوم ${d.atkDelta > 0 ? '+' : ''}${d.atkDelta}%` : '',
+        d.defDelta ? `دفاع ${d.defDelta > 0 ? '+' : ''}${d.defDelta}%` : '',
+        d.spdDelta ? `سرعة ${d.spdDelta > 0 ? '+' : ''}${d.spdDelta}` : ''
+      ].filter(Boolean).join(' • ') || 'إحصائيات متوازنة';
+
+      box.innerHTML = `
+        <div style="font-weight:800; color:var(--gold); margin-bottom:5px;">✅ نتائج تحليل النصوص:</div>
+        <div class="tag-row" style="margin-bottom:6px;">
+          ${res.traits.length ? res.traits.map(t => `<span class="tag-pill">${t.label}</span>`).join('') : '<span style="color:var(--muted);">لم تُرصد عناصر محددة</span>'}
+          ${res.weakTags.map(w => `<span class="tag-pill weak">ضعف: ${w.label}</span>`).join('')}
+        </div>
+        <div style="margin-bottom:6px;">${res.passives.length ? res.passives.map(p => `<span class="tag-pill passive" style="margin-left:4px;">${p.label}</span>`).join('') : ''}</div>
+        <div style="font-size:11px; color:var(--muted);">تعديل الإحصائيات المقترح: <strong style="color:var(--text);">${deltaText}</strong></div>
+        <button type="button" class="btn btn-secondary" id="applySuggestedStatsBtn" style="margin-top:8px; width:100%; padding:6px; font-size:11px;">⚡ تطبيق التعديل المقترح على الأرقام</button>
+      `;
+
+      document.getElementById('applySuggestedStatsBtn').addEventListener('click', () => {
+        const lifeEl = document.getElementById('fLife');
+        const atkEl = document.getElementById('fAttack');
+        const defEl = document.getElementById('fDefence');
+        const spdEl = document.getElementById('fSpeed');
+        lifeEl.value = Math.max(400, Math.min(2500, Number(lifeEl.value) + d.lifeDelta));
+        atkEl.value = Math.max(50, Math.min(220, Number(atkEl.value) + d.atkDelta));
+        defEl.value = Math.max(50, Math.min(220, Number(defEl.value) + d.defDelta));
+        spdEl.value = Math.max(3, Math.min(15, Number(spdEl.value) + d.spdDelta));
+        showToast('تم تطبيق تعديل الإحصائيات من التحليل!');
+      });
+    });
+
+    document.getElementById('openCreateModalBtn').addEventListener('click', () => openFighterModal());
+    document.getElementById('closeFighterModal').addEventListener('click', () => document.getElementById('fighterModal').classList.remove('open'));
+    document.getElementById('cancelFighterModal').addEventListener('click', () => document.getElementById('fighterModal').classList.remove('open'));
+
+    document.getElementById('fighterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('editFighterId').value;
+      const name = document.getElementById('fName').value.trim();
+      const m1 = document.getElementById('fMove1').value.trim() || 'هجوم عادي';
+      const m2 = document.getElementById('fMove2').value.trim() || 'ضربة خاصة';
+      const m3 = document.getElementById('fMove3').value.trim() || 'الضربة القاضية';
+
+      const obj = {
+        id: editId || 'c_' + Date.now(),
+        name,
+        icon: document.getElementById('fIcon').value.trim() || '⚡',
+        universe: document.getElementById('fUniverse').value.trim() || 'Custom',
+        tier: document.getElementById('fTier').value,
+        life: Math.max(400, Math.min(2500, Number(document.getElementById('fLife').value) || 1000)),
+        attack: Math.max(50, Math.min(220, Number(document.getElementById('fAttack').value) || 100)),
+        defence: Math.max(50, Math.min(220, Number(document.getElementById('fDefence').value) || 100)),
+        speed: Math.max(3, Math.min(15, Number(document.getElementById('fSpeed').value) || 8)),
+        ai: document.getElementById('fAi').value,
+        lore: document.getElementById('fLore').value.trim(),
+        abilitiesText: document.getElementById('fAbilities').value.trim(),
+        weaknessesText: document.getElementById('fWeaknesses').value.trim(),
+        moves: [
+          { name: m1, dmg: 115, acc: 92, cost: 0, gain: 270, effect: 'none', text: `ينفذ ${m1} بدقة` },
+          { name: m2, dmg: 175, acc: 85, cost: 0, gain: 300, effect: 'crit', text: `يطلق ${m2} بقوة عالية` },
+          { name: 'تركيز الدفاع', dmg: 75, acc: 98, cost: 0, gain: 350, effect: 'heal', text: 'يستعيد توازنه ويرمم جزءاً من طاقته' },
+          { name: m3, dmg: 350, acc: 92, cost: 1000, gain: 0, effect: 'super', text: `يفجر طاقته الكاملة في ${m3}!` }
+        ]
+      };
+
+      if (editId) {
+        const idx = roster.findIndex(x => x.id === editId);
+        if (idx >= 0) roster[idx] = obj;
+      } else {
+        roster.push(obj);
+      }
+
+      saveRoster();
+      populateSelects();
+      renderRoster();
+      document.getElementById('fighterModal').classList.remove('open');
+      showToast(editId ? 'تم تحديث المقاتل!' : 'تمت إضافة المقاتل!');
+    });
+
+    // Import / Export
+    document.getElementById('openImportModalBtn').addEventListener('click', () => {
+      document.getElementById('importModal').classList.add('open');
+    });
+    document.getElementById('closeImportModal').addEventListener('click', () => document.getElementById('importModal').classList.remove('open'));
+    document.getElementById('closeImportBtn2').addEventListener('click', () => document.getElementById('importModal').classList.remove('open'));
+
+    document.getElementById('exportRosterBtn').addEventListener('click', () => {
+      const json = JSON.stringify(roster, null, 2);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(json).then(() => showToast('تم نسخ قاعدة البيانات JSON!')).catch(() => fallbackCopy(json));
+      } else {
+        fallbackCopy(json);
+      }
+    });
+
+    document.getElementById('doImportBtn').addEventListener('click', () => {
+      const raw = document.getElementById('importText').value.trim();
+      if (!raw) return;
+
+      // Try JSON first
+      if (raw.startsWith('{') || raw.startsWith('[')) {
+        try {
+          const parsed = JSON.parse(raw);
+          const list = Array.isArray(parsed) ? parsed : [parsed];
+          let added = 0;
+          list.forEach(item => {
+            if (item && item.name) {
+              roster.push({
+                id: 'imp_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+                name: String(item.name),
+                icon: item.icon || '🧬',
+                universe: item.universe || 'Imported',
+                tier: item.tier || 'A',
+                life: Number(item.life) || 1000,
+                attack: Number(item.attack) || 100,
+                defence: Number(item.defence) || 100,
+                speed: Number(item.speed) || 8,
+                ai: item.ai || 'balanced',
+                moves: Array.isArray(item.moves) && item.moves.length >= 2 ? item.moves : DEFAULT_ROSTER[0].moves
+              });
+              added++;
+            }
+          });
+          if (added > 0) {
+            saveRoster(); populateSelects(); renderRoster();
+            document.getElementById('importModal').classList.remove('open');
+            showToast(`تم استيراد ${added} مقاتل!`);
+            return;
+          }
+        } catch (e) {}
+      }
+
+      // Simple M.U.G.E.N .def / .cns key = value parser
+      const map = {};
+      raw.split(/\r?\n/).forEach(line => {
+        const clean = line.split(';')[0].trim();
+        const eq = clean.indexOf('=');
+        if (eq > 0) {
+          const k = clean.slice(0, eq).trim().toLowerCase();
+          const v = clean.slice(eq + 1).trim().replace(/^["']|["']$/g, '');
+          map[k] = v;
+        }
+      });
+
+      let charName = map.displayname || map.name;
+      let extraLore = '';
+      if (!charName) {
+        // Free-form text mode: first line is name, rest is lore/abilities!
+        const lines = raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+        charName = lines[0].slice(0, 32);
+        extraLore = lines.slice(1).join(' ');
+      }
+      const autoProfile = analyzeFighterText(extraLore || raw, raw, raw);
+      const sd = autoProfile.statDelta;
+
+      const life = Math.max(400, Math.min(2500, (parseInt(map.life, 10) || 1000) + (map.life ? 0 : sd.lifeDelta)));
+      const attack = Math.max(50, Math.min(220, (parseInt(map.attack, 10) || 100) + (map.attack ? 0 : sd.atkDelta)));
+      const defence = Math.max(50, Math.min(220, (parseInt(map.defence || map.defense, 10) || 100) + (map.defence || map.defense ? 0 : sd.defDelta)));
+      const speed = Math.max(3, Math.min(15, (parseInt(map.velocity || map.speed, 10) || 8) + (map.velocity || map.speed ? 0 : sd.spdDelta)));
+
+      roster.push({
+        id: 'def_' + Date.now(),
+        name: charName,
+        icon: '🧠',
+        universe: map.author || 'تحليل نصي',
+        tier: life >= 1300 || attack >= 120 ? 'S' : 'A',
+        life, attack, defence, speed,
+        ai: 'balanced',
+        lore: extraLore || raw,
+        abilitiesText: raw,
+        weaknessesText: '',
+        moves: [
+          { name: 'ضربة قياسية', dmg: 115, acc: 92, cost: 0, gain: 260, effect: 'none', text: 'ينفذ هجوماً أساسياً مستمداً من ملفه' },
+          { name: 'حركة خاصة', dmg: 175, acc: 85, cost: 0, gain: 300, effect: 'crit', text: 'ينطلق بهجوم خاص سريع' },
+          { name: 'استعادة طاقة', dmg: 80, acc: 95, cost: 0, gain: 360, effect: 'heal', text: 'يركز طاقته ويشحن عداد القوة' },
+          { name: 'هايبـر كومبو', dmg: 350, acc: 90, cost: 1000, gain: 0, effect: 'super', text: 'يطلق ضربته القاضية بكل ما يملك!' }
+        ]
+      });
+
+      saveRoster(); populateSelects(); renderRoster();
+      document.getElementById('importModal').classList.remove('open');
+      showToast(`تم استيراد ${charName} بنجاح!`);
+    });
+
+    // ARCADE LADDER
+    document.getElementById('startLadderBtn').addEventListener('click', () => {
+      const playerId = document.getElementById('ladderFighterSelect').value;
+      const player = getFighter(playerId);
+      const others = roster.filter(f => f.id !== playerId);
+      if (others.length === 0) return;
+
+      // Sort roughly easiest to hardest (Boss at the end)
+      const rank = { C: 1, B: 2, A: 3, S: 4, 'S+': 5, Boss: 6 };
+      const sorted = [...others].sort((a, b) => (rank[a.tier] || 3) - (rank[b.tier] || 3));
+      const picks = [];
+      if (sorted.length <= 4) {
+        picks.push(...sorted);
+      } else {
+        picks.push(sorted[0], sorted[Math.floor(sorted.length * 0.35)], sorted[Math.floor(sorted.length * 0.7)], sorted[sorted.length - 1]);
+      }
+
+      ladderState = { player, opponents: picks, stage: 0, status: 'active' };
+      renderLadder();
+    });
+
+    function renderLadder() {
+      const list = document.getElementById('ladderList');
+      if (!ladderState) {
+        list.innerHTML = '<div style="font-size:12px; color:var(--muted); text-align:center; padding:18px;">اضغط "ابدأ السلسلة" لتوليد جدول الآركيد.</div>';
+        return;
+      }
+
+      const { player, opponents, stage, status } = ladderState;
+      list.innerHTML = opponents.map((opp, idx) => {
+        const cls = idx < stage ? 'cleared' : (idx === stage && status === 'active') ? 'current' : (idx === stage && status === 'failed') ? 'failed' : '';
+        const label = idx === opponents.length - 1 ? '👑 الزعيم الأخير' : `المرحلة ${idx + 1}`;
+        const stateText = idx < stage ? '✅ مهزوم' : (idx === stage && status === 'active') ? '⚔️ التالي' : (idx === stage && status === 'failed') ? '❌ خسارة' : '⏳ مغلق';
+        return `
+          <div class="ladder-stage ${cls}">
+            <div>
+              <div style="font-size:11px; color:var(--gold); font-weight:800;">${label}</div>
+              <div style="font-size:14px; font-weight:800;">${opp.icon} ${opp.name} <span class="badge ${tierClass(opp.tier)}">${opp.tier}</span></div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-size:12px; color:var(--muted);">${stateText}</span>
+              ${idx === stage && status === 'active' ? `<button class="btn btn-primary" data-fight-stage="${idx}" style="padding:7px 12px; font-size:12px;" type="button">قاتل</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (status === 'champion') {
+        list.innerHTML += `<div class="result-card" style="margin-top:8px;"><div class="result-title">🏆 بطل الآركيد: ${player.icon} ${player.name}!</div><div style="font-size:12px;color:var(--muted);">هزمت جميع المقاتلين في السلسلة بنجاح!</div></div>`;
+      }
+
+      list.querySelectorAll('[data-fight-stage]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const opp = opponents[ladderState.stage];
+          document.getElementById('p1Select').value = player.id;
+          document.getElementById('p2Select').value = opp.id;
+          updatePreviews();
+          document.querySelector('[data-tab="arena"]').click();
+          startBattle(player, opp, true);
+        });
+      });
+    }
+
+    // Online Config UI Wiring
+    function applyConfigToUi() {
+      document.getElementById('remoteRosterUrl').value = appConfig.rosterUrl || './roster.json';
+      document.getElementById('remoteVersionUrl').value = appConfig.versionUrl || './version.json';
+      document.getElementById('aiProviderMode').value = appConfig.aiMode || 'none';
+      document.getElementById('aiApiKey').value = appConfig.apiKey || '';
+      document.getElementById('aiWorkerUrl').value = appConfig.workerUrl || '';
+      document.getElementById('aiModelName').value = appConfig.model || 'gemini-2.5-flash';
+      document.getElementById('aiKeyGroup').classList.toggle('hidden', appConfig.aiMode !== 'direct');
+      document.getElementById('aiWorkerGroup').classList.toggle('hidden', appConfig.aiMode !== 'worker');
+      document.getElementById('localVersionBadge').textContent = 'v' + APP_VERSION;
+    }
+
+    document.getElementById('aiProviderMode').addEventListener('change', (e) => {
+      const m = e.target.value;
+      document.getElementById('aiKeyGroup').classList.toggle('hidden', m !== 'direct');
+      document.getElementById('aiWorkerGroup').classList.toggle('hidden', m !== 'worker');
+    });
+
+    document.getElementById('saveOnlineUrlsBtn').addEventListener('click', () => {
+      appConfig.rosterUrl = document.getElementById('remoteRosterUrl').value.trim() || './roster.json';
+      appConfig.versionUrl = document.getElementById('remoteVersionUrl').value.trim() || './version.json';
+      saveConfig();
+      showToast('تم حفظ روابط التحديث!');
+    });
+
+    document.getElementById('saveAiConfigBtn').addEventListener('click', () => {
+      appConfig.aiMode = document.getElementById('aiProviderMode').value;
+      appConfig.apiKey = document.getElementById('aiApiKey').value.trim();
+      appConfig.workerUrl = document.getElementById('aiWorkerUrl').value.trim();
+      appConfig.model = document.getElementById('aiModelName').value.trim() || 'gemini-2.5-flash';
+      saveConfig();
+      document.getElementById('aiStatusBox').textContent =
+        appConfig.aiMode === 'none'
+          ? 'الوضع الحالي: محلي أوفلاين.'
+          : `تم حفظ الإعدادات (${appConfig.aiMode === 'direct' ? 'Gemini مباشر' : 'Cloudflare Worker'} — ${appConfig.model}).`;
+      showToast('تم حفظ إعدادات الذكاء الاصطناعي!');
+    });
+
+    document.getElementById('syncRosterBtn').addEventListener('click', async () => {
+      const url = document.getElementById('remoteRosterUrl').value.trim() || './roster.json';
+      const box = document.getElementById('syncStatusBox');
+      box.textContent = '⏳ جارٍ جلب قائمة المقاتلين...';
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (!Array.isArray(data) || data.length < 2) throw new Error('ملف roster.json غير صالح');
+
+        // Merge: keep custom user fighters that are not in remote list
+        const remoteIds = new Set(data.map(f => f.id));
+        const customLocal = roster.filter(f => !f.builtin && !remoteIds.has(f.id));
+        roster = [...data, ...customLocal];
+        saveRoster();
+        populateSelects();
+        renderRoster();
+        box.innerHTML = `<span style="color:var(--green); font-weight:800;">✅ تم التحديث بنجاح!</span> تم جلب ${data.length} مقاتل من الإنترنت (مع الحفاظ على ${customLocal.length} مقاتل مخصص).`;
+        showToast('تم تحديث قائمة المقاتلين!');
+      } catch (err) {
+        box.innerHTML = `<span style="color:var(--red); font-weight:800;">⚠️ تعذّر التحديث:</span> ${err.message || err}. تأكد من الاتصال بالإنترنت أو صحة الرابط.`;
+      }
+    });
+
+    document.getElementById('checkVersionBtn').addEventListener('click', async () => {
+      const url = document.getElementById('remoteVersionUrl').value.trim() || './version.json';
+      const box = document.getElementById('syncStatusBox');
+      box.textContent = '⏳ جارٍ فحص الإصدار...';
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const info = await res.json();
+        const latest = info.version || '?';
+        if (latest === APP_VERSION) {
+          box.innerHTML = `<span style="color:var(--green); font-weight:800;">✅ تطبيقك محدّث!</span> الإصدار الحالي: v${APP_VERSION}.`;
+        } else {
+          box.innerHTML = `<span style="color:var(--gold); font-weight:800;">🚀 يتوفر إصدار جديد: v${latest}</span> (الحالي v${APP_VERSION})<br/>${info.notes || ''}`;
+        }
+      } catch (err) {
+        box.innerHTML = `<span style="color:var(--red); font-weight:800;">⚠️ تعذّر فحص الإصدار:</span> ${err.message || err}.`;
+      }
+    });
+
+    async function callAiJson(promptText) {
+      const model = appConfig.model || 'gemini-2.5-flash';
+      if (appConfig.aiMode === 'direct') {
+        if (!appConfig.apiKey) throw new Error('أضف مفتاح Gemini API من تبويب الإنترنت أولاً');
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(appConfig.apiKey)}`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: promptText }] }],
+            generationConfig: { temperature: 0.7, responseMimeType: 'application/json' }
+          })
+        });
+        if (!res.ok) throw new Error('فشل اتصال Gemini API (' + res.status + ')');
+        const data = await res.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!text) throw new Error('رد فارغ من النموذج');
+        return JSON.parse(text);
+      } else if (appConfig.aiMode === 'worker') {
+        if (!appConfig.workerUrl) throw new Error('أضف رابط Cloudflare Worker من تبويب الإنترنت أولاً');
+        const res = await fetch(appConfig.workerUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ model, prompt: promptText })
+        });
+        if (!res.ok) throw new Error('فشل اتصال Worker (' + res.status + ')');
+        const data = await res.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!text) throw new Error(data.error || 'رد فارغ من الوسيط');
+        return JSON.parse(text);
+      }
+      throw new Error('وضع الحَكَم الذكي غير مفعّل. افتح تبويب الإنترنت لإعداده.');
+    }
+
+    document.getElementById('testAiBtn').addEventListener('click', async () => {
+      appConfig.aiMode = document.getElementById('aiProviderMode').value;
+      appConfig.apiKey = document.getElementById('aiApiKey').value.trim();
+      appConfig.workerUrl = document.getElementById('aiWorkerUrl').value.trim();
+      appConfig.model = document.getElementById('aiModelName').value.trim() || 'gemini-2.5-flash';
+      saveConfig();
+      const box = document.getElementById('aiStatusBox');
+      box.textContent = '⏳ جارٍ اختبار الاتصال بالنموذج...';
+      try {
+        const out = await callAiJson('أرجع JSON فقط بهذا الشكل: {"status":"ok","message":"تم الاتصال بنجاح"}');
+        box.innerHTML = `<span style="color:var(--green); font-weight:800;">✅ ${out.message || 'تم الاتصال بنجاح!'}</span>`;
+        showToast('الاتصال بالذكاء الاصطناعي يعمل!');
+      } catch (err) {
+        box.innerHTML = `<span style="color:var(--red); font-weight:800;">❌ خطأ:</span> ${err.message || err}`;
+      }
+    });
+
+    async function runAiArbiterBattle(f1, f2) {
+      addLog('🤖 جارٍ تحليل القصة والقدرات ونقاط الضعف بواسطة الحَكَم الذكي...', 'system');
+      if (appConfig.aiMode === 'none') {
+        addLog('⚠️ وضع حَكَم AI غير مفعّل في تبويب الإنترنت. تم التبديل تلقائياً للمحرك المحلي.', 'system');
+        battleMode = 'auto';
+        document.querySelectorAll('.mode-pill').forEach(p => p.classList.toggle('active', p.dataset.mode === 'auto'));
+        scheduleNextAutoTurn();
+        return;
+      }
+
+      const prompt = `أنت حَكَم قتال خبير في لعبة M.U.G.E.N نصية.
+حلّل المواجهة بين المقاتلين التاليين بدقة بناءً على قصتهما وقدراتهما ونقاط الضعف والإحصائيات، ثم اكتب سيناريو قتال عربي مشوّق ودقيق من 6 إلى 9 أحداث حتى الفوز.
+
+المقاتل 1 (p1):
+- الاسم: ${f1.name}
+- العالم: ${f1.universe}
+- التصنيف: ${f1.tier}
+- الإحصائيات: life=${f1.life}, attack=${f1.attack}%, defence=${f1.defence}%, speed=${f1.speed}
+- القصة: ${f1.lore || 'غير مذكور'}
+- القدرات: ${f1.abilitiesText || 'غير مذكور'}
+- نقاط الضعف: ${f1.weaknessesText || 'غير مذكور'}
+- الحركات: ${(f1.moves || []).map(m => m.name).join('، ')}
+
+المقاتل 2 (p2):
+- الاسم: ${f2.name}
+- العالم: ${f2.universe}
+- التصنيف: ${f2.tier}
+- الإحصائيات: life=${f2.life}, attack=${f2.attack}%, defence=${f2.defence}%, speed=${f2.speed}
+- القصة: ${f2.lore || 'غير مذكور'}
+- القدرات: ${f2.abilitiesText || 'غير مذكور'}
+- نقاط الضعف: ${f2.weaknessesText || 'غير مذكور'}
+- الحركات: ${(f2.moves || []).map(m => m.name).join('، ')}
+
+أرجع JSON فقط بهذا الشكل الدقيق دون أي نص إضافي:
+{
+  "analysis": "ملخص تحليلي منطقي لتفاعل القدرات ومن يتفوق ولماذا",
+  "winProbabilityP1": 55,
+  "winner": "p1",
+  "events": [
+    {
+      "actor": "p1",
+      "dmgToP1": 0,
+      "dmgToP2": 180,
+      "type": "synergy",
+      "text": "وصف درامي دقيق بالعربية للهجمة وتفاعل القدرة"
+    }
+  ]
+}
+قيم type المسموحة: "p1", "p2", "crit", "super", "synergy", "passive", "miss".
+اجعل مجموع الضرر منطقياً ومناسباً لنقاط حياة كل مقاتل.`;
+
+      try {
+        const result = await callAiJson(prompt);
+        if (!result || !Array.isArray(result.events) || result.events.length === 0) {
+          throw new Error('لم يرسل النموذج أحداث قتال صالحة');
+        }
+
+        if (result.analysis) {
+          addLog(`🧠 تحليل الحَكَم الذكي: ${result.analysis}`, 'synergy');
+        }
+        const pct = Math.max(5, Math.min(95, Number(result.winProbabilityP1) || 50));
+        document.getElementById('probP1Bar').style.width = pct + '%';
+        document.getElementById('probLabel').textContent = `${f1.icon} ${pct}% — ${100 - pct}% ${f2.icon} (AI)`;
+
+        const delay = Number(document.getElementById('speedSelect').value) || 550;
+        let idx = 0;
+        function playNextEvent() {
+          if (!battleState || battleState.phase !== 'fighting') return;
+          if (idx >= result.events.length) {
+            const p1Wins = result.winner === 'p1' || battleState.p1.hp >= battleState.p2.hp;
+            if (p1Wins) {
+              battleState.p2.hp = 0;
+              battleState.p1.wins = 2;
+              addLog(`🏆 K.O.! ${f1.icon} ${f1.name} يحسم المواجهة بحكم الذكاء الاصطناعي!`, 'ko');
+            } else {
+              battleState.p1.hp = 0;
+              battleState.p2.wins = 2;
+              addLog(`🏆 K.O.! ${f2.icon} ${f2.name} يحسم المواجهة بحكم الذكاء الاصطناعي!`, 'ko');
+            }
+            sfxKo();
+            renderHud();
+            finishMatch();
+            return;
+          }
+
+          const ev = result.events[idx++];
+          const d1 = Math.max(0, Math.round(Number(ev.dmgToP1) || 0));
+          const d2 = Math.max(0, Math.round(Number(ev.dmgToP2) || 0));
+          battleState.p1.hp = Math.max(0, battleState.p1.hp - d1);
+          battleState.p2.hp = Math.max(0, battleState.p2.hp - d2);
+          battleState.p1.totalDmg += d2;
+          battleState.p2.totalDmg += d1;
+          if (d2 > battleState.p1.maxHit) battleState.p1.maxHit = d2;
+          if (d1 > battleState.p2.maxHit) battleState.p2.maxHit = d1;
+          battleState.turn = idx;
+
+          if (ev.type === 'super') sfxSuper();
+          else if (ev.type === 'crit' || ev.type === 'synergy') sfxCrit();
+          else if (ev.type === 'miss') sfxMiss();
+          else sfxHit();
+
+          const suffix = d2 > 0 ? ` (-${d2} HP على P2)` : d1 > 0 ? ` (-${d1} HP على P1)` : '';
+          addLog(`${ev.text}${suffix}`, ev.type || (ev.actor === 'p2' ? 'p2' : 'p1'));
+          renderHud();
+          autoTimer = setTimeout(playNextEvent, Math.max(450, delay));
+        }
+        playNextEvent();
+      } catch (err) {
+        addLog(`⚠️ تعذّر تشغيل الحَكَم الذكي (${err.message || err}). تم التحويل للمحرك المحلي.`, 'system');
+        battleMode = 'auto';
+        document.querySelectorAll('.mode-pill').forEach(p => p.classList.toggle('active', p.dataset.mode === 'auto'));
+        scheduleNextAutoTurn();
+      }
+    }
+
+    // Init
+    populateSelects();
+    renderRoster();
+    renderLadder();
+    const initP1 = getFighter(document.getElementById('p1Select').value);
+    const initP2 = getFighter(document.getElementById('p2Select').value);
+    battleState = { p1: cloneFighterState(initP1), p2: cloneFighterState(initP2), round: 1, turn: 0, maxRoundsToWin: 2, phase: 'over', awaitingManual: false };
+    renderHud();
+  </script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
